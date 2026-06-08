@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Model files (too large for GitHub)
+model/distilbert_final/
+model/distilbert_checkpoints/
+model/baseline_model.pkl
+model/logs/
+
+# Tableau files
+*.twb
+*.twbx
+*.hyper
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Byte-compiled
+*.pkl
+!model/label_map.pkl

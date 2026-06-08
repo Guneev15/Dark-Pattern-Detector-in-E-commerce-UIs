@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Pattern Detector</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+    }
+    #header {
+      padding: 16px;
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3748;
+    }
+    #header h1 { font-size: 14px; font-weight: 600; color: #fff; }
+    #header p { font-size: 11px; color: #718096; margin-top: 2px; }
+    #summary {
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .stat {
+      flex: 1;
+      background: #1a1d27;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat .num { font-size: 28px; font-weight: 700; color: #fc8181; }
+    .stat .lbl { font-size: 11px; color: #718096; margin-top: 2px; }
+    #list { padding: 0 16px 16px; }
+    #list h2 { font-size: 12px; color: #718096; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .item {
+      background: #1a1d27;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border-left: 3px solid #e53e3e;
+    }
+    .item .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fc8181;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .item .text {
+      font-size: 12px;
+      color: #a0aec0;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item .conf {
+      font-size: 11px;
+      color: #4a5568;
+      margin-top: 3px;
+    }
+    #offline {
+      padding: 24px 16px;
+      text-align: center;
+      color: #718096;
+      font-size: 13px;
+    }
+    #offline span { display: block; font-size: 28px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div id="header">
+    <h1>🚨 Dark Pattern Detector</h1>
+    <p id="site-label">Analyzing page...</p>
+  </div>
+
+  <div id="content">
+    <div id="offline" style="display:none">
+      <span>⚠️</span>
+      API is offline. Start your Flask server.
+    </div>
+
+    <div id="main">
+      <div id="summary">
+        <div class="stat">
+          <div class="num" id="count">—</div>
+          <div class="lbl">Patterns Found</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="high-count" style="color:#fc8181">—</div>
+          <div class="lbl">High Severity</div>
+        </div>
+      </div>
+
+      <div id="list">
+        <h2>Detected Patterns</h2>
+        <div id="items"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

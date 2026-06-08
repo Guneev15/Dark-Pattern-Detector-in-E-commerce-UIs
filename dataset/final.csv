@@ -1,0 +1,80 @@
+text,site,label
+Only 2 left in stock!,flipkart,fake_urgency
+Hurry! Only 3 items remaining,meesho,fake_urgency
+Selling fast! 10 people have this in their cart,flipkart,fake_urgency
+Deal ends in 00:14:32,amazon,fake_urgency
+Flash sale ends tonight!,meesho,fake_urgency
+Limited period offer,flipkart,fake_urgency
+Only few left at this price,amazon,fake_urgency
+Sale ends in 2 hours,meesho,fake_urgency
+Last chance to grab this deal,flipkart,fake_urgency
+Offer valid till midnight only,amazon,fake_urgency
+Stock running out fast,meesho,fake_urgency
+Only 1 left — order now,flipkart,fake_urgency
+Convenience fee of ₹49 added at checkout,flipkart,hidden_costs
+Free delivery on orders above ₹499,amazon,hidden_costs
+GST and packaging charges extra,meesho,hidden_costs
+Shipping charges applicable,flipkart,hidden_costs
+Price shown excludes taxes,amazon,hidden_costs
+Platform fee ₹20 applicable,meesho,hidden_costs
+Additional handling charges apply,flipkart,hidden_costs
+Delivery fee added at final step,amazon,hidden_costs
+Service charge not included in price,meesho,hidden_costs
+Total may vary at checkout,flipkart,hidden_costs
+"No thanks, I don't want to save money",flipkart,confirmshaming
+"No thanks, I hate great deals",amazon,confirmshaming
+I don't want free delivery,meesho,confirmshaming
+"No thanks, I'll pay full price",flipkart,confirmshaming
+Skip offer — I'm not interested in saving,amazon,confirmshaming
+"No thanks, I don't want cashback",meesho,confirmshaming
+I'll pass on the discount,flipkart,confirmshaming
+"No, I don't want extra protection",amazon,confirmshaming
+"Yes, sign me up for promotional emails (pre-selected)",flipkart,trick_questions
+Add 1-year warranty for ₹299 (recommended),amazon,trick_questions
+Include damage protection plan,meesho,trick_questions
+Subscribe to newsletter for updates (checked by default),flipkart,trick_questions
+Add accidental damage cover,amazon,trick_questions
+Opt in to partner offers,meesho,trick_questions
+Include installation service ₹199,flipkart,trick_questions
+Add extended warranty (pre-ticked),amazon,trick_questions
+Free trial — auto-renews at ₹299/month,flipkart,forced_continuity
+Cancel anytime during trial period,amazon,forced_continuity
+Subscription begins after free period,meesho,forced_continuity
+Auto-renewal enabled by default,flipkart,forced_continuity
+Membership auto-renews unless cancelled,amazon,forced_continuity
+Free for 30 days then ₹199/month,meesho,forced_continuity
+Your plan renews automatically,flipkart,forced_continuity
+Call customer care to cancel subscription,flipkart,roach_motel
+"To unsubscribe, send email to support",amazon,roach_motel
+Cancellation requires 7 business days,meesho,roach_motel
+Visit store to cancel membership,flipkart,roach_motel
+Cancellation not available online,amazon,roach_motel
+"To opt out, call 1800-XXX-XXXX",meesho,roach_motel
+Recommended plan highlighted for you,flipkart,misdirection
+Most customers choose the premium option,amazon,misdirection
+Best value option pre-selected,meesho,misdirection
+Upgrade recommended based on your usage,flipkart,misdirection
+Continue with suggested plan,amazon,misdirection
+Our pick for you — annual plan,meesho,misdirection
+Default option includes add-ons,flipkart,misdirection
+"1,842 people are viewing this right now",flipkart,social_proof_manipulation
+"2,300 bought this in last 24 hours",amazon,social_proof_manipulation
+Trending — 500+ sold today,meesho,social_proof_manipulation
+People are loving this product,flipkart,social_proof_manipulation
+"Join 10,000+ happy customers",amazon,social_proof_manipulation
+Most wished for in Electronics,meesho,social_proof_manipulation
+Bestseller in its category,flipkart,social_proof_manipulation
+Others are buying this with your item,amazon,social_proof_manipulation
+High demand — selling out quickly,meesho,social_proof_manipulation
+Add to cart,flipkart,not_dark
+View all offers,amazon,not_dark
+Select size,meesho,not_dark
+Product description,flipkart,not_dark
+Customer reviews,amazon,not_dark
+Return policy: 7 days,meesho,not_dark
+Similar products,flipkart,not_dark
+Share this product,amazon,not_dark
+Pincode check for delivery,meesho,not_dark
+Compare products,flipkart,not_dark
+Write a review,amazon,not_dark
+View all photos,meesho,not_dark
