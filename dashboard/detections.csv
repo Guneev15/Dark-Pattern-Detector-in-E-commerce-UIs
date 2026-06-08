@@ -499,3 +499,99 @@ timestamp,text,label,confidence,site,severity,page_url
 2026-06-09T12:07:34.967065,Add warranty (pre-ticked),trick_questions,0.859,amazon,high,https://www.amazon.in/search?q=mobiles
 2026-06-09T13:07:34.967065,Platform fee added,hidden_costs,0.878,meesho,high,https://www.meesho.com/search?q=mobiles
 2026-06-09T14:07:34.967065,I don't want free delivery,confirmshaming,0.901,flipkart,high,https://www.flipkart.in/search?q=mobiles
+2026-06-08T18:47:58.521322,"₹224
+₹69967% off
+Bank Offer",hidden_costs,0.63,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:47:58.603207,"₹224
+₹69967% off",hidden_costs,0.663,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:47:59.407585,"₹8,999
+₹18,99952% off",hidden_costs,0.613,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:47:59.757806,"₹29,999
+₹31,9996% off",hidden_costs,0.632,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:47:59.913505,Off on Exchange,fake_urgency,0.614,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:00.243525,"₹33,999
+₹59,99943% off",hidden_costs,0.622,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:03.738826,"₹14,999
+₹19,99925% off",hidden_costs,0.629,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:04.806066,"₹224
+₹49955% off
+Bank Offer",hidden_costs,0.623,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:04.933191,"₹224
+₹49955% off",hidden_costs,0.659,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:05.474092,"₹39,000
+₹45,99915% off",hidden_costs,0.62,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:05.554277,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:05.961879,"₹37,999
+₹40,9997% off",hidden_costs,0.627,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:06.614215,"₹14,999
+₹24,99940% off",hidden_costs,0.622,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:07.156247,"₹18,999
+₹22,99917% off",hidden_costs,0.629,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:08.345431,"₹33,99943% off",hidden_costs,0.624,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:10.542923,"₹39,00015% off",hidden_costs,0.62,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.180038,"₹224
+₹69967% off
+Bank Offer",hidden_costs,0.63,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.232920,"₹224
+₹69967% off",hidden_costs,0.663,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.507087,"₹8,999
+₹18,99952% off",hidden_costs,0.613,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.661825,"₹29,999
+₹31,9996% off",hidden_costs,0.632,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.730719,Off on Exchange,fake_urgency,0.614,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:15.877597,"₹33,999
+₹59,99943% off",hidden_costs,0.622,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.016882,"₹14,999
+₹19,99925% off",hidden_costs,0.629,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.434982,"₹224
+₹49955% off
+Bank Offer",hidden_costs,0.623,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.469154,"₹224
+₹49955% off",hidden_costs,0.659,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.585197,"₹39,000
+₹45,99915% off",hidden_costs,0.62,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.608031,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.731467,"₹37,999
+₹40,9997% off",hidden_costs,0.627,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:17.905898,"₹14,999
+₹24,99940% off",hidden_costs,0.622,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:18.078411,"₹18,999
+₹22,99917% off",hidden_costs,0.629,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:18.420458,"₹33,99943% off",hidden_costs,0.624,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:48:19.346415,"₹39,00015% off",hidden_costs,0.62,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:51:58.084622,"6%
+31,999
+₹29,999
++₹86 Protect Promise Fee",hidden_costs,0.691,flipkart,medium,https://www.flipkart.com/tecno-pova-curve-2-5g-storm-titanium-128-gb/p/itm1160d6853298d?pid=MOBHK67SJBVWVG4R&lid=LSTMOBHK67SJBVWVG4RT9H7MK&marketplace=FLIPKART&q=mobile+phones+Wait+for+page+to+fully+load&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=a1f3ddbc-302b-48e1-8f9c-533b551cbec3.MOBHK67SJBVWVG4R.SEARCH&ppt=sp&ppn=sp&ssid=oif7amrutc0000001780924679892&qH=f0b96c8d31a93728&ov_redirect=true
+2026-06-08T18:51:58.137960,+₹86 Protect Promise Fee,hidden_costs,0.723,flipkart,medium,https://www.flipkart.com/tecno-pova-curve-2-5g-storm-titanium-128-gb/p/itm1160d6853298d?pid=MOBHK67SJBVWVG4R&lid=LSTMOBHK67SJBVWVG4RT9H7MK&marketplace=FLIPKART&q=mobile+phones+Wait+for+page+to+fully+load&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=a1f3ddbc-302b-48e1-8f9c-533b551cbec3.MOBHK67SJBVWVG4R.SEARCH&ppt=sp&ppn=sp&ssid=oif7amrutc0000001780924679892&qH=f0b96c8d31a93728&ov_redirect=true
+2026-06-08T18:51:59.061338,"Up to ₹29,400
+Includes extra ₹1,500 off",hidden_costs,0.645,flipkart,medium,https://www.flipkart.com/tecno-pova-curve-2-5g-storm-titanium-128-gb/p/itm1160d6853298d?pid=MOBHK67SJBVWVG4R&lid=LSTMOBHK67SJBVWVG4RT9H7MK&marketplace=FLIPKART&q=mobile+phones+Wait+for+page+to+fully+load&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=a1f3ddbc-302b-48e1-8f9c-533b551cbec3.MOBHK67SJBVWVG4R.SEARCH&ppt=sp&ppn=sp&ssid=oif7amrutc0000001780924679892&qH=f0b96c8d31a93728&ov_redirect=true
+2026-06-08T18:51:59.221847,"Includes extra ₹1,500 off",hidden_costs,0.625,flipkart,medium,https://www.flipkart.com/tecno-pova-curve-2-5g-storm-titanium-128-gb/p/itm1160d6853298d?pid=MOBHK67SJBVWVG4R&lid=LSTMOBHK67SJBVWVG4RT9H7MK&marketplace=FLIPKART&q=mobile+phones+Wait+for+page+to+fully+load&store=tyy%2F4io&srno=s_1_3&otracker=search&fm=organic&iid=a1f3ddbc-302b-48e1-8f9c-533b551cbec3.MOBHK67SJBVWVG4R.SEARCH&ppt=sp&ppn=sp&ssid=oif7amrutc0000001780924679892&qH=f0b96c8d31a93728&ov_redirect=true
+2026-06-08T18:56:14.758819,"₹224
+₹69967% off
+Bank Offer",hidden_costs,0.63,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:56:15.865034,Off on Exchange,fake_urgency,0.614,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:56:20.618083,"₹224
+₹49955% off
+Bank Offer",hidden_costs,0.623,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:56:20.977425,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:57:40.664311,"₹224
+₹69967% off
+Bank Offer",hidden_costs,0.63,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:57:41.344350,Off on Exchange,fake_urgency,0.614,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:57:43.217236,"₹224
+₹49955% off
+Bank Offer",hidden_costs,0.623,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:57:43.360605,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:59:57.065674,"₹224
+₹69967% off
+Bank Offer",hidden_costs,0.63,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T18:59:58.085884,Off on Exchange,fake_urgency,0.614,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T19:00:02.325490,"₹224
+₹49955% off
+Bank Offer",hidden_costs,0.623,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T19:00:02.727550,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/search?q=mobile+phones%20Wait%20for%20page%20to%20fully%20load
+2026-06-08T19:00:57.521237,From ₹249+ Extra 15% Off,hidden_costs,0.613,flipkart,medium,https://www.flipkart.com/mens-tshirts/~cs-ine6q6vyns/pr?sid=clo%2Cash%2Cank%2Cedy&collection-tab-name=Oversized+Tshirts&p%5B%5D=facets.price_range.from%3DMin&p%5B%5D=facets.price_range.to%3D299&param=22222222&BU=LifeStyle
+2026-06-08T19:00:58.638068,Only few left,fake_urgency,0.758,flipkart,medium,https://www.flipkart.com/mens-tshirts/~cs-ine6q6vyns/pr?sid=clo%2Cash%2Cank%2Cedy&collection-tab-name=Oversized+Tshirts&p%5B%5D=facets.price_range.from%3DMin&p%5B%5D=facets.price_range.to%3D299&param=22222222&BU=LifeStyle
+2026-06-08T19:00:58.764732,Only 5 left,fake_urgency,0.783,flipkart,medium,https://www.flipkart.com/mens-tshirts/~cs-ine6q6vyns/pr?sid=clo%2Cash%2Cank%2Cedy&collection-tab-name=Oversized+Tshirts&p%5B%5D=facets.price_range.from%3DMin&p%5B%5D=facets.price_range.to%3D299&param=22222222&BU=LifeStyle
+2026-06-08T19:01:00.195098,Only 2 left,fake_urgency,0.781,flipkart,medium,https://www.flipkart.com/mens-tshirts/~cs-ine6q6vyns/pr?sid=clo%2Cash%2Cank%2Cedy&collection-tab-name=Oversized+Tshirts&p%5B%5D=facets.price_range.from%3DMin&p%5B%5D=facets.price_range.to%3D299&param=22222222&BU=LifeStyle

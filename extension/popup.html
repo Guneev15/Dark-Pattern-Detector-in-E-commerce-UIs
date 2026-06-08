@@ -1,105 +1,456 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dark Pattern Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      width: 320px;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0f1117;
+      width: 380px;
+      max-height: 560px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0b0e14;
       color: #e2e8f0;
+      overflow-y: auto;
     }
+
+    body::-webkit-scrollbar { width: 4px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 4px; }
+
+    /* ── Header ─────────────────── */
     #header {
-      padding: 16px;
-      background: #1a1d27;
-      border-bottom: 1px solid #2d3748;
+      padding: 18px 20px 14px;
+      background: linear-gradient(135deg, #1a1d2e 0%, #141724 100%);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    #header h1 { font-size: 14px; font-weight: 600; color: #fff; }
-    #header p { font-size: 11px; color: #718096; margin-top: 2px; }
-    #summary {
-      padding: 16px;
+
+    .header-top {
       display: flex;
-      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .stat {
-      flex: 1;
-      background: #1a1d27;
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-title .logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
       border-radius: 8px;
-      padding: 12px;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
     }
-    .stat .num { font-size: 28px; font-weight: 700; color: #fc8181; }
-    .stat .lbl { font-size: 11px; color: #718096; margin-top: 2px; }
-    #list { padding: 0 16px 16px; }
-    #list h2 { font-size: 12px; color: #718096; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .item {
-      background: #1a1d27;
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 6px;
-      border-left: 3px solid #e53e3e;
+
+    .header-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
     }
-    .item .label {
-      font-size: 11px;
-      font-weight: 600;
-      color: #fc8181;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
     }
-    .item .text {
-      font-size: 12px;
+
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: rgba(255,255,255,0.06);
+      border-radius: 8px;
       color: #a0aec0;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
     }
-    .item .conf {
+
+    .btn-icon:hover {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+    }
+
+    .btn-icon.spinning { animation: spin 1s linear infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #site-info {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .site-flipkart { background: rgba(39, 117, 255, 0.15); color: #60a5fa; }
+    .site-amazon { background: rgba(255, 153, 0, 0.15); color: #fbbf24; }
+    .site-meesho { background: rgba(229, 62, 112, 0.15); color: #f472b6; }
+    .site-unknown { background: rgba(160, 174, 192, 0.1); color: #718096; }
+
+    .site-url {
       font-size: 11px;
       color: #4a5568;
-      margin-top: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
     }
-    #offline {
-      padding: 24px 16px;
+
+    /* ── Status bar ─────────────── */
+    #status-bar {
+      padding: 8px 20px;
+      background: rgba(16, 185, 129, 0.08);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #34d399;
+    }
+
+    #status-bar.scanning {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: rgba(99, 102, 241, 0.1);
+      color: #818cf8;
+    }
+
+    #status-bar.error {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-dot.pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── Stats grid ─────────────── */
+    #stats {
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, #161923, #1a1d2e);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 12px;
       text-align: center;
-      color: #718096;
-      font-size: 13px;
+      transition: transform 0.2s ease;
     }
-    #offline span { display: block; font-size: 28px; margin-bottom: 8px; }
+
+    .stat-card:hover { transform: translateY(-1px); }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #818cf8, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .stat-num.danger {
+      background: linear-gradient(135deg, #fb7185, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-num.warn {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: #4a5568;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Category breakdown ──────── */
+    #categories {
+      padding: 0 20px 12px;
+    }
+
+    .section-header {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.2s ease;
+    }
+
+    .cat-chip:hover { border-color: rgba(255,255,255,0.12); }
+
+    .cat-count {
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    /* ── Detection items ─────────── */
+    #list {
+      padding: 0 20px 16px;
+    }
+
+    .item {
+      background: linear-gradient(145deg, #161923, #1a1d2e);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-left: 3px solid #e53e3e;
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+
+    .item:hover {
+      border-color: rgba(255,255,255,0.08);
+      transform: translateX(2px);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .item .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .severity-badge {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .severity-high { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    .severity-medium { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+    .severity-low { background: rgba(160, 174, 192, 0.1); color: #718096; }
+
+    .item .text {
+      font-size: 12px;
+      color: #cbd5e0;
+      line-height: 1.4;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .item .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      color: #4a5568;
+    }
+
+    .confidence-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+
+    /* ── Empty state ──────────────── */
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .empty-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a0aec0;
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 12px;
+      color: #4a5568;
+      line-height: 1.5;
+    }
+
+    /* ── Footer ───────────────────── */
+    #footer {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #4a5568;
+    }
+
+    #footer a {
+      color: #818cf8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #footer a:hover { text-decoration: underline; }
+
+    /* ── Animations ────────────────── */
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-up {
+      animation: slideUp 0.4s ease forwards;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <div id="header">
-    <h1>🚨 Dark Pattern Detector</h1>
-    <p id="site-label">Analyzing page...</p>
+    <div class="header-top">
+      <div class="header-title">
+        <div class="logo">🛡️</div>
+        <h1>Dark Pattern Detector</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="btn-rescan" title="Rescan page">🔄</button>
+        <button class="btn-icon" id="btn-toggle" title="Toggle highlights on page">👁️</button>
+      </div>
+    </div>
+    <div id="site-info">
+      <span class="site-badge site-unknown" id="site-badge">—</span>
+      <span class="site-url" id="site-url">Loading...</span>
+    </div>
+  </div>
+
+  <div id="status-bar" class="scanning">
+    <span class="status-dot pulse"></span>
+    <span id="status-text">Analyzing page...</span>
   </div>
 
   <div id="content">
-    <div id="offline" style="display:none">
-      <span>⚠️</span>
-      API is offline. Start your Flask server.
-    </div>
-
-    <div id="main">
-      <div id="summary">
-        <div class="stat">
-          <div class="num" id="count">—</div>
-          <div class="lbl">Patterns Found</div>
-        </div>
-        <div class="stat">
-          <div class="num" id="high-count" style="color:#fc8181">—</div>
-          <div class="lbl">High Severity</div>
-        </div>
+    <div id="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="total-count">—</div>
+        <div class="stat-label">Detected</div>
       </div>
-
-      <div id="list">
-        <h2>Detected Patterns</h2>
-        <div id="items"></div>
+      <div class="stat-card">
+        <div class="stat-num danger" id="high-count">—</div>
+        <div class="stat-label">High Risk</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num warn" id="scanned-count">—</div>
+        <div class="stat-label">Scanned</div>
       </div>
     </div>
+
+    <div id="categories" style="display:none;">
+      <div class="section-header">Category Breakdown</div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div id="list">
+      <div class="section-header">
+        <span>Detected Patterns</span>
+        <span id="list-count"></span>
+      </div>
+      <div id="items"></div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <span>v1.0 · Guneev Taneja</span>
+    <a href="https://public.tableau.com/app/profile/guneev.taneja/viz/DarkPatternDetectorE-commerceAnalytics/Dashboard1" target="_blank">View Dashboard →</a>
   </div>
 
   <script src="popup.js"></script>

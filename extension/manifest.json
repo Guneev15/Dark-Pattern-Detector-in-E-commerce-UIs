@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Dark Pattern Detector",
-  "version": "1.0",
-  "description": "Flags manipulative UI patterns on Indian e-commerce sites",
+  "version": "2.0",
+  "description": "Detects and flags manipulative UI patterns on Indian e-commerce sites like Flipkart, Amazon & Meesho",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
     "https://*.amazon.in/*",
@@ -21,6 +21,9 @@
       "run_at": "document_idle"
     }
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Dark Pattern Detector"
