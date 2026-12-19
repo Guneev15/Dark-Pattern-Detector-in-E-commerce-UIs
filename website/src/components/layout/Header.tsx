@@ -98,21 +98,21 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Extension Status Badge */}
           <button
             onClick={() => navTo('download')}
-            className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-left hover:border-slate-300 transition-colors cursor-pointer"
+            className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-left hover:border-slate-300 transition-colors cursor-pointer shrink-0"
           >
             <span className="text-sm">🛡️</span>
             <div>
-              <div className="text-[10px] font-bold text-slate-800 leading-tight">Browser Extension</div>
-              <div className="text-[9px] text-slate-500 leading-tight">Manifest V3 • 100% Free</div>
+              <div className="text-[10px] font-bold text-slate-800 leading-tight whitespace-nowrap">Browser Extension</div>
+              <div className="text-[9px] text-slate-500 leading-tight whitespace-nowrap">Manifest V3 • Free</div>
             </div>
           </button>
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13px] font-medium text-slate-700 shrink-0">
           <button
             onClick={() => navTo('deals')}
-            className={`hover:text-[#4F46E5] transition-colors cursor-pointer ${
+            className={`hover:text-[#4F46E5] transition-colors cursor-pointer whitespace-nowrap ${
               currentView === 'deals' ? 'text-[#4F46E5] font-semibold' : ''
             }`}
           >
@@ -208,7 +208,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => navTo('coupons')}
-            className={`hover:text-[#4F46E5] transition-colors cursor-pointer ${
+            className={`hover:text-[#4F46E5] transition-colors cursor-pointer whitespace-nowrap ${
               currentView === 'coupons' ? 'text-[#4F46E5] font-semibold' : ''
             }`}
           >
@@ -217,16 +217,16 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => navTo('alerts')}
-            className={`hover:text-[#4F46E5] transition-colors cursor-pointer ${
+            className={`hover:text-[#4F46E5] transition-colors cursor-pointer whitespace-nowrap ${
               currentView === 'alerts' ? 'text-[#4F46E5] font-semibold' : ''
             }`}
           >
-            Price Alerts
+            Alerts
           </button>
 
           <button
             onClick={() => navTo('pricing')}
-            className={`hover:text-[#4F46E5] transition-colors cursor-pointer ${
+            className={`hover:text-[#4F46E5] transition-colors cursor-pointer whitespace-nowrap ${
               currentView === 'pricing' ? 'text-[#4F46E5] font-semibold' : ''
             }`}
           >
@@ -236,13 +236,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Dark Pattern Shield Nav Link */}
           <button
             onClick={() => navTo('shield')}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               currentView === 'shield'
                 ? 'bg-rose-500 text-white shadow-xs'
                 : 'bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200'
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5" />
+            <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
             <span>Dark Pattern Shield</span>
           </button>
         </nav>
@@ -250,7 +250,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Global Search / Paste URL Input in Header */}
         <form
           onSubmit={handleSearchSubmit}
-          className="hidden md:flex items-center relative flex-1 max-w-xs xl:max-w-sm"
+          className="hidden md:flex items-center relative flex-1 min-w-[160px] max-w-[230px] 2xl:max-w-sm"
         >
           <input
             type="text"
