@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MinimalHome } from './components/home/MinimalHome';
@@ -43,9 +44,29 @@ export function App() {
   });
   const [selectedProductForHistory, setSelectedProductForHistory] = useState<ProductItem | null>(null);
   const [selectedProductForAlert, setSelectedProductForAlert] = useState<ProductItem | null>(null);
-  const [wishlist, setWishlist] = useState<ProductItem[]>([MOCK_PRODUCTS[0], MOCK_PRODUCTS[1]]);
+  const WATCHLIST_KEY = 'shopshield_watchlist_v1';
+  const [wishlist, setWishlist] = useState<ProductItem[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(WATCHLIST_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore storage read errors
+    }
+    return [];
+  });
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(wishlist));
+    } catch {
+      // ignore storage write errors
+    }
+  }, [wishlist]);
 
   // Keep document SEO metadata & browser back/forward in sync with URL
   useEffect(() => {
@@ -117,8 +138,16 @@ export function App() {
         wishlistCount={wishlist.length}
       />
 
-      {/* Main Content Area */}
+      {/* Main Content Area with Smooth Route Transitions */}
       <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentView}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
         {/* VIEW: HOME */}
         {currentView === 'home' && (
           <MinimalHome onSearch={handleSearch} onNavigate={navigateTo} />
@@ -354,6 +383,8 @@ export function App() {
             <FaqSection />
           </div>
         )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Global Footer */}

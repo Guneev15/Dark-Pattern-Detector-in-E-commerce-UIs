@@ -92,22 +92,22 @@ export const WishlistView: React.FC<WishlistViewProps> = ({
 
       {/* Main Content */}
       {wishlistItems.length === 0 ? (
-        <div className="text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-300 space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-[#5855E5] flex items-center justify-center mx-auto">
-            <ShoppingBag className="w-8 h-8" />
+        <div className="text-center py-20 bg-white rounded-2xl border border-[#E7E5E0] space-y-4">
+          <div className="w-12 h-12 rounded-xl bg-[#F4F3EF] text-[#115E59] flex items-center justify-center mx-auto">
+            <ShoppingBag className="w-6 h-6" />
           </div>
-          <div className="max-w-md mx-auto space-y-1">
-            <h2 className="text-lg font-bold text-slate-900">Your Watchlist is currently empty</h2>
-            <p className="text-xs text-slate-500">
-              Browse trending products or paste any product link above to track price drops and set automated email/WhatsApp alerts.
+          <div className="max-w-md mx-auto space-y-1.5 px-4">
+            <h2 className="text-lg font-semibold text-[#141413]">Your Watchlist is empty</h2>
+            <p className="text-xs text-[#57534E] leading-relaxed">
+              Save items while comparing products or paste a product URL above. Your Watchlist is stored privately in this browser — no account needed.
             </p>
           </div>
           <button
             onClick={onExploreProducts}
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#5855E5] hover:bg-[#4744cc] text-white text-sm font-semibold rounded-xl shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-xs font-medium rounded-xl transition-colors cursor-pointer"
           >
-            Explore Featured Deals
-            <ArrowRight className="w-4 h-4" />
+            Browse products
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       ) : (
