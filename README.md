@@ -1,260 +1,116 @@
-# 🕵️ Dark Pattern Detector — E-commerce UIs
+# 🛡️ ShopShield AI — Dark Pattern Detector & Smart Shopping SaaS
 
-A machine learning system that detects manipulative UI patterns on Indian e-commerce platforms in real time. It scrapes, classifies, flags, and visualizes dark patterns across **Amazon**, **Flipkart**, and **Meesho** using NLP, a REST API, a Chrome Extension, and a live Tableau dashboard.
+An end-to-end consumer protection and smart shopping SaaS platform built for Indian e-commerce. **ShopShield AI** detects manipulative UI patterns ("dark patterns") aligned with **India's CCPA 2023 Guidelines** across **Amazon India, Flipkart, Myntra, Meesho, Croma, Tata Cliq, Ajio, and Nykaa** using a **Cloudflare Workers Edge API + D1 database**, a **Manifest V3 Chrome Extension**, a **fine-tuned DistilBERT ML backend**, and a full **React + TypeScript SaaS web app**.
+
+- 🌐 **Live Web App & Edge API:** https://shopshield.tguneev.workers.dev/
+- 🛡️ **Live Shield Workbench:** https://shopshield.tguneev.workers.dev/shield
+- 💰 **SaaS & Enterprise API Pricing:** https://shopshield.tguneev.workers.dev/pricing
+- 📦 **Extension Download (`.zip`):** https://shopshield.tguneev.workers.dev/downloads/shopshield-extension-v3.0.0.zip
+- 🔒 **Privacy Policy (Chrome Web Store URL):** https://shopshield.tguneev.workers.dev/privacy
+- 📜 **Terms of Service:** https://shopshield.tguneev.workers.dev/terms
 
 ---
 
-## 🚨 What Are Dark Patterns?
+## 🏗️ Architecture
 
-Dark patterns are deceptive UI/UX techniques designed to manipulate users into actions they did not intend — buying insurance they don't need, subscribing to services that auto-renew without notice, or feeling false urgency to purchase before a fake countdown expires. **This system detects and flags them automatically.**
+```text
+React 19 + Vite + Tailwind SaaS Frontend (SEO + History API SPA Routing)
+                     │
+                     ▼
+     Cloudflare Workers Edge Runtime (cf deploy)
+     ├── Static Assets (SPA, sitemap.xml, robots.txt, llms.txt, og-image.png, extension .zip)
+     ├── POST /api/predict   → 8-Class CCPA 2023 Dark Pattern Engine
+     ├── GET  /api/stats     → Live D1 Detection Telemetry + Baseline
+     ├── GET  /api/health    → Edge Runtime & D1 Health Check
+     ├── POST /api/alerts    → Price Drop Alerts (persisted to D1)
+     ├── POST /api/contact   → Dark Pattern Reports & B2B API Inquiries (D1)
+     └── POST /api/newsletter→ Deal & Consumer Alert Subscriptions (D1)
+                     │
+                     ▼
+          Cloudflare D1 (SQLite Edge DB, APAC)
 
----
-
-## 🏗️ System Architecture
-
+Companion ML Pipeline (Python / Flask):
+  Selenium Scraper → Labeled Dataset → DistilBERT + TF-IDF Baseline → Flask Hybrid API (`api/app.py`)
 ```
-Selenium Scraper
-      |
-      v
-Labeled Dataset (276 rows, 9 categories)
-      |
-      v
-DistilBERT Fine-tuned Classifier  <----  TF-IDF Baseline (comparison)
-      |
-      v
-Flask REST API  (/predict  /stats  /health)
-      |
-   -------
-   |     |
-   v     v
-Chrome   Tableau
-Extension Dashboard
-(live    (public
-flagging) analytics)
-```
 
 ---
 
-## 🏷️ Dark Pattern Categories
+## 🏷️ 8 CCPA 2023 Dark Pattern Categories
 
 | Category | Example |
 |---|---|
-| **Fake Urgency** | "Only 2 left in stock!" |
-| **Hidden Costs** | "Convenience fee ₹49 added at checkout" |
-| **Confirmshaming** | "No thanks, I hate saving money" |
-| **Trick Questions** | "Add warranty (pre-ticked)" |
-| **Forced Continuity** | "Free trial — auto-renews at ₹299/month" |
-| **Roach Motel** | "Call customer care to cancel subscription" |
-| **Misdirection** | "Best value option pre-selected" |
-| **Social Proof Manipulation** | "1,842 people viewing this right now" |
-| **Not Dark** | "Add to cart" |
-
----
-
-## ⚙️ Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Scraping | Selenium, BeautifulSoup, webdriver-manager |
-| Dataset | 276 labeled rows, synthetic + scraped, 9 classes |
-| ML Baseline | TF-IDF + Logistic Regression (71% accuracy) |
-| ML Model | DistilBERT fine-tuned, HuggingFace Transformers (75% accuracy) |
-| API | Flask, Flask-CORS, PyTorch |
-| Extension | Chrome Extension MV3, Vanilla JavaScript |
-| Dashboard | Tableau Public |
-| Language | Python 3.12, JavaScript |
+| **Fake Urgency** | `"Only 2 left in stock!"` / `"Flash deal expires in 03:42!"` |
+| **Hidden Costs** | `"Convenience fee ₹49 added at checkout"` |
+| **Confirmshaming** | `"No thanks, I prefer paying full price"` |
+| **Trick Questions** | `"Pre-checked: Add 1-Year Protection Plan"` |
+| **Forced Continuity** | `"Free trial — auto-renews at ₹299/month"` |
+| **Roach Motel** | `"Call customer care to cancel subscription"` |
+| **Misdirection** | `"Recommended paid tier pre-selected"` |
+| **Social Proof Manipulation** | `"1K+ bought in past month"` / `"1,842 people viewing now"` |
 
 ---
 
 ## 📁 Project Structure
 
-```
-dark-pattern-detector/
-├── scraper/
-│   ├── flipkart_scraper.py
-│   ├── meesho_scraper.py
-│   ├── clean.py
-│   └── utils.py
-├── dataset/
-│   ├── raw/
-│   ├── labeled/
-│   │   ├── synthetic.csv
-│   │   ├── final_dataset.csv
-│   └── generate_synthetic.py
-├── model/
-│   ├── train.py
-│   ├── baseline_model.pkl
-│   ├── label_map.pkl
-│   └── distilbert_final/
-├── api/
+```text
+├── website/                  # React 19 SaaS frontend + Cloudflare Worker + D1
+│   ├── cloudflare.config.ts  # Typed cf CLI Worker & D1 configuration
+│   ├── worker/               # Edge API (index.ts, rules.ts, schema.sql)
+│   ├── public/               # SEO assets (og-image.png, sitemap.xml, robots.txt, llms.txt, downloads/)
+│   └── src/                  # Components, pages, routes, SEO utilities
+├── extension/                # Chrome Extension (Manifest V3, Web Store ready)
+│   ├── manifest.json         # Production permissions & live Worker API host
+│   ├── icons/                # 16px, 48px, 128px PNG brand icons
+│   ├── content.js            # Live Edge API + offline 8-class rule fallback + floating widget
+│   ├── background.js         # Badge & tab listener for all 8 stores
+│   ├── popup.html            # Premium tabbed extension popup
+│   └── popup.js              # XSS-safe popup controller + API alert sync
+├── api/                      # Companion Python Flask + DistilBERT hybrid ML API
 │   ├── app.py
-│   └── requirements.txt
-├── extension/
-│   ├── manifest.json
-│   ├── content.js
-│   ├── popup.html
-│   └── popup.js
-└── dashboard/
-    ├── detections.csv
-    └── generate_mock_data.py
+│   └── rules.py
+├── model/                    # Training script & label map (large weights gitignored)
+├── dataset/                  # Scraped + synthetic labeled datasets
+├── scraper/                  # Flipkart & Meesho scrapers
+└── shopshield-extension-v3.0.0.zip  # Ready-to-upload Chrome Web Store package
 ```
 
 ---
 
-## 📊 Model Performance
+## 🚀 Chrome Web Store Publishing Checklist
 
-### Baseline — TF-IDF + Logistic Regression
-
-**Accuracy: 71.43%**
-
-### Fine-tuned DistilBERT
-
-**Accuracy: 75.00%**
-
-Class-level highlights (DistilBERT):
-
-| Class | F1 Score |
-|---|---|
-| Confirmshaming | 1.00 |
-| Forced Continuity | 0.89 |
-| Fake Urgency | 0.84 |
-| Hidden Costs | 0.80 |
+1. Zip file ready: `shopshield-extension-v3.0.0.zip` (upload directly in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)).
+2. Privacy Policy URL: `https://shopshield.tguneev.workers.dev/privacy`
+3. Homepage / Support URL: `https://shopshield.tguneev.workers.dev/` / `https://shopshield.tguneev.workers.dev/contact`
+4. Icons included: `16x16`, `48x48`, `128x128` PNG.
+5. Backend API: Live HTTPS Cloudflare Worker (`https://shopshield.tguneev.workers.dev/api/predict`) with built-in offline fallback.
 
 ---
 
-## 🚀 Setup and Installation
-
-### Prerequisites
-
-- Python 3.10+
-- Google Chrome
-- Git
-
-### 1. Clone the repository
+## 💻 Local Development & Deployment
 
 ```bash
-git clone https://github.com/yourusername/dark-pattern-detector.git
-cd dark-pattern-detector
+# Run web app locally
+npm run dev
+
+# Build production SaaS bundle
+npm run build
+
+# Deploy to Cloudflare Workers (uses cf CLI)
+cd website && cf deploy
 ```
 
-### 2. Create virtual environment
+### Run Companion Python DistilBERT API (Optional)
 
 ```bash
 python -m venv venv
-venv\Scripts\activate        # Windows
-source venv/bin/activate     # Mac/Linux
-```
-
-### 3. Install dependencies
-
-```bash
-pip install selenium beautifulsoup4 pandas webdriver-manager scikit-learn transformers torch flask flask-cors accelerate
-```
-
-### 4. Train the model
-
-```bash
-python model/train.py
-```
-
-This trains both the TF-IDF baseline and DistilBERT classifier. Saves model to `model/distilbert_final/`.
-
-### 5. Start the Flask API
-
-```bash
+venv\Scripts\activate
+pip install -r api/requirements.txt
 python api/app.py
 ```
-
-API runs at `http://127.0.0.1:5000`
-
-### 6. Load the Chrome Extension
-
-1. Open Chrome and go to `chrome://extensions/`
-2. Enable **Developer Mode** (top right toggle)
-3. Click **Load Unpacked**
-4. Select the `extension/` folder
-5. Open Flipkart or Amazon.in — the extension flags patterns automatically
-
----
-
-## 📡 API Reference
-
-### `POST /predict`
-
-Classify one or more UI text strings.
-
-**Request:**
-
-```json
-{
-  "texts": ["Only 2 left in stock!", "Add to cart"],
-  "site": "flipkart",
-  "page_url": "https://flipkart.com/search?q=mobiles"
-}
-```
-
-**Response:**
-
-```json
-{
-  "predictions": [
-    {
-      "text": "Only 2 left in stock!",
-      "label": "fake_urgency",
-      "confidence": 0.779,
-      "severity": "medium"
-    },
-    {
-      "text": "Add to cart",
-      "label": "not_dark",
-      "confidence": 0.305,
-      "severity": "low"
-    }
-  ]
-}
-```
-
-### `GET /stats`
-
-Returns aggregate detection counts by label and site.
-
-### `GET /health`
-
-Returns API status and active model name.
-
----
-
-## 📈 Live Dashboard
-
-Interactive Tableau dashboard showing pattern frequency, site comparison, detection trends, and severity breakdown across 500 detections.
-
-🔗 **[View Dashboard on Tableau Public](https://public.tableau.com/app/profile/guneev.taneja/viz/DarkPatternDetectorE-commerceAnalytics/Dashboard1)**
-
----
-
-## 📦 Dataset
-
-**276 labeled text samples** across 9 dark pattern categories. Data sources:
-
-- **Synthetic examples** written to cover all 9 categories with Indian e-commerce context (Hinglish, rupee pricing, local platform patterns)
-- **Scraped UI text** from Flipkart and Meesho product and search pages, cleaned and manually labeled
-- **Princeton Dark Patterns dataset** used as reference for category definitions
-
-Class distribution is intentionally realistic — `fake_urgency` and `hidden_costs` are most common, `roach_motel` and `misdirection` least.
-
----
-
-## 🔧 Extending the Project
-
-- **To add more training data:** run the scrapers on new queries, clean with `dataset/clean_final.py`, label using the built-in labeling tool, and retrain with `model/train.py`.
-- **To add a new dark pattern category:** add examples to `generate_synthetic.py`, add the label to the `CATEGORIES` list in `content.js` and `LABEL_COLORS`, and retrain the model.
-- **To deploy the API publicly:** push to Render or Railway (free tier), update `API_URL` in `content.js` to the live URL, and reload the extension.
 
 ---
 
 ## 👤 Author
 
-**Guneev Taneja**
-B.E. Computer Science, Thapar Institute of Engineering and Technology, 2027
-
-🔗 [Tableau Public Profile](https://public.tableau.com/app/profile/guneev.taneja)
+**Guneev Taneja**  
+B.E. Computer Science, Thapar Institute of Engineering and Technology

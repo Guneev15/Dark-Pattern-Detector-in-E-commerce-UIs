@@ -1,5 +1,15 @@
-// ── Background Service Worker ───────────────────────────────
-// Handles badge updates when storage changes
+// ── ShopShield AI · Background Service Worker (Manifest V3) ───────────────
+const SUPPORTED_HOSTS = [
+  'flipkart.com',
+  'amazon.in',
+  'amazon.com',
+  'meesho.com',
+  'myntra.com',
+  'croma.com',
+  'tatacliq.com',
+  'ajio.com',
+  'nykaa.com'
+];
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
@@ -13,19 +23,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
     });
 
     chrome.action.setBadgeBackgroundColor({
-      color: count > 0 ? '#ef4444' : '#22c55e'
+      color: count > 0 ? '#ef4444' : '#10b981'
     });
   }
 });
 
-// Clear badge when navigating to non-target sites
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'complete' && tab.url) {
-    const isTarget = ['flipkart.com', 'amazon.in', 'meesho.com'].some(
-      site => tab.url.includes(site)
-    );
+    const isTarget = SUPPORTED_HOSTS.some(site => tab.url.includes(site));
     if (!isTarget) {
-      chrome.action.setBadgeText({ text: '' });
+      chrome.action.setBadgeText({ text: '', tabId });
     }
   }
 });

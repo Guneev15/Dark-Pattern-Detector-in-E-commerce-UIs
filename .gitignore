@@ -28,3 +28,13 @@ Thumbs.db
 # Byte-compiled
 *.pkl
 !model/label_map.pkl
+
+# Node / Build / Cloudflare
+node_modules/
+website/node_modules/
+website/dist/
+website/.cloudflare/
+.cloudflare/
+.wrangler/
+.env
+.env.local

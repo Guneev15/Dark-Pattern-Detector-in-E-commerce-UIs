@@ -1,0 +1,17 @@
+# ShopShield AI
+
+> Independent consumer protection and smart shopping SaaS platform for Indian e-commerce. Detects CCPA 2023 deceptive dark patterns in real time via a Chrome Extension (Manifest V3) and Cloudflare Edge API, alongside 365-day price history tracking, multi-store comparison, and Spend Lens surcharge analytics.
+
+## Key Capabilities
+- **Dark Pattern Shield**: Detects 8 deceptive UI classes aligned with India's CCPA 2023 guidelines (`fake_urgency`, `hidden_costs`, `confirmshaming`, `trick_questions`, `forced_continuity`, `roach_motel`, `misdirection`, `social_proof_manipulation`).
+- **Live Edge API**: `POST /api/predict`, `GET /api/stats`, `GET /api/health`, `POST /api/alerts`, `POST /api/contact`.
+- **Supported Platforms**: Amazon India, Flipkart, Myntra, Meesho, Croma, Tata Cliq, Ajio, Nykaa.
+- **Business Model**: Free consumer extension and web app; ShopShield Pro for unlimited alerts & deep analytics; Enterprise Compliance API for brands, regulators, and D2C teams.
+
+## Key URLs
+- Home: https://shopshield.tguneev.workers.dev/
+- Dark Pattern Shield Workbench: https://shopshield.tguneev.workers.dev/shield
+- Chrome Extension Download: https://shopshield.tguneev.workers.dev/download
+- Pricing & Enterprise API: https://shopshield.tguneev.workers.dev/pricing
+- Privacy Policy: https://shopshield.tguneev.workers.dev/privacy
+- Terms of Service: https://shopshield.tguneev.workers.dev/terms

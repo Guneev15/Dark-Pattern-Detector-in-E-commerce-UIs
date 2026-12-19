@@ -107,16 +107,17 @@ model = DistilBertForSequenceClassification.from_pretrained(
 
 training_args = TrainingArguments(
     output_dir='model/distilbert_checkpoints',
-    num_train_epochs=5,
+    num_train_epochs=10,
     per_device_train_batch_size=16,
     per_device_eval_batch_size=16,
+    learning_rate=2e-5,
     eval_strategy='epoch',
     save_strategy='epoch',
     load_best_model_at_end=True,
     metric_for_best_model='accuracy',
     logging_dir='model/logs',
     logging_steps=10,
-    warmup_steps=20,
+    warmup_steps=50,
     weight_decay=0.01,
     report_to='none'
 )

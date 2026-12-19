@@ -1,0 +1,21 @@
+{
+  "name": "shopshield-dark-pattern-detector",
+  "version": "3.0.0",
+  "private": true,
+  "description": "ShopShield AI — Real-Time Dark Pattern Shield, Price History Tracker & Smart Shopping SaaS",
+  "scripts": {
+    "dev": "npm --prefix website run dev",
+    "build": "npm --prefix website run build",
+    "preview": "npm --prefix website run preview",
+    "typecheck": "npx --prefix website tsc --noEmit -p website/tsconfig.app.json && npx --prefix website tsc --noEmit -p website/worker/tsconfig.json"
+  },
+  "keywords": [
+    "shopshield",
+    "dark-pattern-detector",
+    "ccpa-2023",
+    "price-tracker",
+    "chrome-extension",
+    "cloudflare-workers"
+  ],
+  "author": "Guneev Taneja"
+}

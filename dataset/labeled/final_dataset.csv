@@ -264,14 +264,299 @@ In stock -- ships from Mumbai,meesho,not_dark
 Genuine product with warranty card,flipkart,not_dark
 No cost EMI available on select cards,amazon,not_dark
 Free installation included,meesho,not_dark
+1K+ bought in past month,meesho,social_proof_manipulation
+2K+ bought in past month,amazon,social_proof_manipulation
+5K+ bought in past month,amazon,social_proof_manipulation
+10K+ bought in past month,meesho,social_proof_manipulation
+50K+ bought in past month,flipkart,social_proof_manipulation
+100+ bought in past month,amazon,social_proof_manipulation
+200+ bought in past month,amazon,social_proof_manipulation
+400+ bought in past month,amazon,social_proof_manipulation
+500+ bought in past month,meesho,social_proof_manipulation
+600+ bought in past month,amazon,social_proof_manipulation
+700+ bought in past month,meesho,social_proof_manipulation
+800+ bought in past month,meesho,social_proof_manipulation
+900+ bought in past month,meesho,social_proof_manipulation
+1K+ bought in the past month,amazon,social_proof_manipulation
+3K+ bought in past month,meesho,social_proof_manipulation
+20K+ bought in past month,flipkart,social_proof_manipulation
+"3,000+ orders in last week",amazon,social_proof_manipulation
+"10,000+ recently purchased",amazon,social_proof_manipulation
+"15,000 sold in last 7 days",meesho,social_proof_manipulation
+"50,000+ units sold",amazon,social_proof_manipulation
+"Over 2,000 customers bought this week",meesho,social_proof_manipulation
+"1,200 orders placed today",amazon,social_proof_manipulation
+Trending in Electronics,meesho,social_proof_manipulation
+Trending in your area,meesho,social_proof_manipulation
+Currently trending,meesho,social_proof_manipulation
+#1 Best Seller,flipkart,social_proof_manipulation
+#1 Best Seller in Electronics,amazon,social_proof_manipulation
+Amazon's Choice,flipkart,social_proof_manipulation
+Amazon's Choice for headphones,meesho,social_proof_manipulation
+Best Seller in Headphones,flipkart,social_proof_manipulation
+Customers who viewed this also bought,flipkart,social_proof_manipulation
+Frequently bought together,amazon,social_proof_manipulation
+Popular choice among buyers,amazon,social_proof_manipulation
+Top rated by customers like you,flipkart,social_proof_manipulation
+Flipkart Assured,amazon,social_proof_manipulation
+SuperCoin reward available,meesho,social_proof_manipulation
+Highly rated among recent buyers,flipkart,social_proof_manipulation
+Most popular in this category,meesho,social_proof_manipulation
+5 star rated by 1000+ customers,meesho,social_proof_manipulation
+Sold by top-rated seller,flipkart,social_proof_manipulation
+Popular pick -- ordered 500 times today,meesho,social_proof_manipulation
+"Over 50,000 happy customers worldwide",amazon,social_proof_manipulation
+Trusted by millions of shoppers,meesho,social_proof_manipulation
+Verified purchase -- 4.8 star average,amazon,social_proof_manipulation
+Community favourite product,amazon,social_proof_manipulation
+Customers gave this 5 stars,meesho,social_proof_manipulation
+Highly recommended by verified buyers,amazon,social_proof_manipulation
+This product is flying off the shelves,flipkart,social_proof_manipulation
+A crowd favourite this season,amazon,social_proof_manipulation
+Loved by shoppers nationwide,amazon,social_proof_manipulation
+Customer satisfaction rate: 97%,amazon,social_proof_manipulation
+Purchased more than 100 times in last hour,flipkart,social_proof_manipulation
+"Added to wishlist by 5,000+ users",flipkart,social_proof_manipulation
+"Shared 2,000 times on social media",flipkart,social_proof_manipulation
+"Viewed by 10,000 people this week",meesho,social_proof_manipulation
+In 500+ carts right now,flipkart,social_proof_manipulation
+300+ people looking at this,amazon,social_proof_manipulation
+12 people are viewing this right now,flipkart,social_proof_manipulation
+47 people have this in their cart,flipkart,social_proof_manipulation
+Recently purchased by someone near you,amazon,social_proof_manipulation
+"Bought 5,000 times in your city",meesho,social_proof_manipulation
+Popular in Delhi NCR,flipkart,social_proof_manipulation
+Trending in Mumbai,meesho,social_proof_manipulation
+Hot selling product,meesho,social_proof_manipulation
+Fast moving product,meesho,social_proof_manipulation
+Best reviewed product in this range,amazon,social_proof_manipulation
+98% positive reviews,meesho,social_proof_manipulation
+"Rated 4.5+ by 20,000 customers",meesho,social_proof_manipulation
+Award winning product -- chosen by experts,amazon,social_proof_manipulation
+Only 1 left in stock - order soon,meesho,fake_urgency
+Only 3 left in stock,amazon,fake_urgency
+Only 5 left at this price,amazon,fake_urgency
+Lightning Deal,flipkart,fake_urgency
+Lightning Deal ends in 02:30:00,amazon,fake_urgency
+Deal of the Day,amazon,fake_urgency
+Today's Deal,meesho,fake_urgency
+Limited time deal,flipkart,fake_urgency
+Limited time offer -- save 40%,amazon,fake_urgency
+"Hurry, only 2 left!",amazon,fake_urgency
+In stock soon -- order now to reserve,amazon,fake_urgency
+Order within 3 hrs 22 mins,amazon,fake_urgency
+Order within 2 hrs to get it by tomorrow,meesho,fake_urgency
+Fastest delivery: Tomorrow,amazon,fake_urgency
+Only 8 left in stock,meesho,fake_urgency
+Low stock -- only 3 remaining,flipkart,fake_urgency
+Selling fast -- don't wait,meesho,fake_urgency
+Ends today at midnight,amazon,fake_urgency
+Price drop alert -- limited time,flipkart,fake_urgency
+Special price ends tonight,flipkart,fake_urgency
+Save extra -- today only,meesho,fake_urgency
+Mega sale -- ends in 5 hours,flipkart,fake_urgency
+This deal won't last,meesho,fake_urgency
+Prices may go up soon,flipkart,fake_urgency
+Offer valid for limited period only,meesho,fake_urgency
+Get it while stocks last,amazon,fake_urgency
+Don't wait -- stock depleting fast,meesho,fake_urgency
+Only a few items remaining at this price,meesho,fake_urgency
+Hurry up! Offer expires in 1 hour,amazon,fake_urgency
+Sale live for next 4 hours only,meesho,fake_urgency
+Rush hour deal -- ends at 6 PM,meesho,fake_urgency
+Limited stock alert,flipkart,fake_urgency
+Grab before midnight,meesho,fake_urgency
+Super deal ends today,flipkart,fake_urgency
+Price valid only today,amazon,fake_urgency
+Won't be available at this price again,flipkart,fake_urgency
+Quick -- before someone else grabs it,flipkart,fake_urgency
+Going fast -- 90% claimed,amazon,fake_urgency
+85% claimed -- hurry!,flipkart,fake_urgency
+Almost gone -- only 2 left,amazon,fake_urgency
+Delivery ₹68,meesho,hidden_costs
+Delivery ₹66,amazon,hidden_costs
+Delivery ₹75,amazon,hidden_costs
+Delivery ₹99,meesho,hidden_costs
+Shipping ₹49 for this item,flipkart,hidden_costs
+Platform handling fee ₹10,meesho,hidden_costs
+Small order fee Rs.30 added,amazon,hidden_costs
+COD charges ₹40 applicable,flipkart,hidden_costs
+Secure packaging fee Rs.15,meesho,hidden_costs
+Priority shipping extra Rs.99,meesho,hidden_costs
+Import duties may apply,flipkart,hidden_costs
+Restocking fee applies on returns,amazon,hidden_costs
+Convenience charges apply for this payment mode,meesho,hidden_costs
+Total does not include applicable taxes,meesho,hidden_costs
+You pay more at checkout than listed price,meesho,hidden_costs
+Delivery charge revealed only at checkout,amazon,hidden_costs
+Surprise fee added to final bill,meesho,hidden_costs
+Service fee added automatically,flipkart,hidden_costs
+Membership required for free shipping,flipkart,hidden_costs
+Subscribe to avoid shipping charges,meesho,hidden_costs
+Gift card balance cannot cover shipping,meesho,hidden_costs
+Taxes and duties extra for international orders,flipkart,hidden_costs
+Packaging costs added for fragile items,flipkart,hidden_costs
+Insurance fee for high-value items,meesho,hidden_costs
+Additional charges for express delivery,flipkart,hidden_costs
+"No thanks, I don't like saving money",meesho,confirmshaming
+"I'd rather pay more, thanks",meesho,confirmshaming
+Skip -- I love paying full price,flipkart,confirmshaming
+I'll pass on the savings,amazon,confirmshaming
+"No thanks, overpaying is my thing",flipkart,confirmshaming
+I don't want a better deal,flipkart,confirmshaming
+"No, I enjoy missing out on discounts",amazon,confirmshaming
+Skip this money-saving opportunity,amazon,confirmshaming
+I'm fine without extra savings,amazon,confirmshaming
+"No thanks, I hate free things",meesho,confirmshaming
+I don't want to save 20% today,flipkart,confirmshaming
+Skip -- I'll happily pay extra,flipkart,confirmshaming
+"No, I don't need cheaper prices",flipkart,confirmshaming
+Continue without protecting my purchase,flipkart,confirmshaming
+I'll take my chances without warranty,flipkart,confirmshaming
+"No thanks, I'd rather risk it",meesho,confirmshaming
+I don't want to protect my order,amazon,confirmshaming
+Skip security -- I like risk,meesho,confirmshaming
+"No, I don't care about protecting my money",meesho,confirmshaming
+I'll go without the safety net,meesho,confirmshaming
+Add extended protection plan (auto-selected),flipkart,trick_questions
+Subscribe to store updates (pre-checked),amazon,trick_questions
+Share browsing data with advertisers (on by default),flipkart,trick_questions
+Receive partner promotions via email (default on),amazon,trick_questions
+Add 2-year care plan Rs.499 (recommended),amazon,trick_questions
+Join loyalty program automatically,flipkart,trick_questions
+Auto-add related accessories,amazon,trick_questions
+Enable price drop alerts (shares data),flipkart,trick_questions
+Add AppleCare+ (suggested),flipkart,trick_questions
+Opt in to product tracking and analytics,flipkart,trick_questions
+Agree to share purchase history for better offers,flipkart,trick_questions
+Add complimentary product to order (pre-selected),flipkart,trick_questions
+Enable smart recommendations (sends browsing data),meesho,trick_questions
+Join premium tier for Rs.599/year (auto-enroll),meesho,trick_questions
+Add accessory bundle (added by default),meesho,trick_questions
+Turn on order notifications (includes marketing),meesho,trick_questions
+Agree to updated terms (pre-checked),meesho,trick_questions
+Include setup assistance Rs.149 (recommended),flipkart,trick_questions
+Add batteries -- selected by default,amazon,trick_questions
+Receive daily deal digest (pre-opted),amazon,trick_questions
+Start your free trial -- card required,flipkart,forced_continuity
+Your Prime membership renews on Oct 15,amazon,forced_continuity
+Flipkart Plus auto-renews yearly,meesho,forced_continuity
+Subscription continues unless you opt out,amazon,forced_continuity
+Automatic renewal at Rs.1499/year,meesho,forced_continuity
+Trial ends -- you'll be charged Rs.299,meesho,forced_continuity
+Billing resumes after free period ends,amazon,forced_continuity
+Auto-pay enabled for your convenience,meesho,forced_continuity
+Membership fee deducted automatically,amazon,forced_continuity
+Your subscription auto-renews next month,flipkart,forced_continuity
+Free trial -- starts billing in 14 days,meesho,forced_continuity
+You will be charged unless you cancel before,meesho,forced_continuity
+Annual plan auto-renews -- cancel anytime,meesho,forced_continuity
+Card on file will be charged at renewal,meesho,forced_continuity
+Subscribe and save -- auto-delivery enabled,flipkart,forced_continuity
+You must call to cancel your order,amazon,roach_motel
+Return window expired -- contact support,flipkart,roach_motel
+Refund requires manager approval,amazon,roach_motel
+Account deactivation takes 30 days,amazon,roach_motel
+Cannot cancel online -- visit nearest store,flipkart,roach_motel
+"To delete data, send registered letter",flipkart,roach_motel
+Cancellation penalty of Rs.500 applies,amazon,roach_motel
+You need to speak to a representative to cancel,flipkart,roach_motel
+Return only accepted at original store,meesho,roach_motel
+Unsubscribe option not found,meesho,roach_motel
+Multiple steps required to opt out,flipkart,roach_motel
+Cancellation only during business hours 9-5,meesho,roach_motel
+You must wait 48 hours before cancelling,meesho,roach_motel
+Account removal requires phone verification,meesho,roach_motel
+Return process requires 5 verification steps,amazon,roach_motel
+Sponsored product shown above organic results,amazon,misdirection
+Ad disguised as search result,amazon,misdirection
+Promoted listing looks like regular product,meesho,misdirection
+Paid placement not clearly marked,flipkart,misdirection
+Similar items shown to distract from cheaper option,flipkart,misdirection
+Higher priced item shown more prominently,amazon,misdirection
+Cheaper alternative hidden below the fold,amazon,misdirection
+Compare button leads to more expensive products,flipkart,misdirection
+Recommended items are all premium priced,amazon,misdirection
+Default sorting shows expensive items first,meesho,misdirection
+Free option hidden behind paid options,flipkart,misdirection
+Upgrade prompt blocks the content,amazon,misdirection
+Continue button goes to paid version,meesho,misdirection
+Best value label on most expensive plan,flipkart,misdirection
+Saver Deal,meesho,misdirection
+Buy now,flipkart,not_dark
+Discount,amazon,not_dark
+"Delivery Tue, Oct 6",amazon,not_dark
+"Delivery Wed, Oct 7",amazon,not_dark
+Ships to India,amazon,not_dark
+Ships from Amazon,flipkart,not_dark
+Sold by BrandStore,amazon,not_dark
+Fulfilled by Amazon,amazon,not_dark
+In stock,meesho,not_dark
+In Stock,flipkart,not_dark
+Currently unavailable,flipkart,not_dark
+Temporarily out of stock,meesho,not_dark
+Back in stock soon,meesho,not_dark
+Save with Subscribe & Save,amazon,not_dark
+Get it as soon as tomorrow,flipkart,not_dark
+FREE delivery Thursday,amazon,not_dark
+Free delivery on first order,meesho,not_dark
+Eligible for free shipping,amazon,not_dark
+Ships from and sold by Amazon,flipkart,not_dark
+Arrives before Christmas,amazon,not_dark
+Get it by Monday,flipkart,not_dark
+Standard delivery 3-5 days,amazon,not_dark
+Express delivery available,amazon,not_dark
+Pick up from store,flipkart,not_dark
+Collect from nearest location,flipkart,not_dark
+4.1 out of 5 stars,flipkart,not_dark
+4.8 out of 5 stars,amazon,not_dark
+224 ratings,amazon,not_dark
+"1,500 reviews",amazon,not_dark
+See all reviews,meesho,not_dark
+Verified purchase,amazon,not_dark
+Sort by: Featured,flipkart,not_dark
+Filter by: Brand,flipkart,not_dark
+Results for headphones,flipkart,not_dark
+Showing 1-48 of 1000+ results,amazon,not_dark
+Narrow your search,flipkart,not_dark
+Sponsored,flipkart,not_dark
+About this item,meesho,not_dark
+Technical details,meesho,not_dark
+Product information,flipkart,not_dark
+Warranty & Support,meesho,not_dark
+Customers who bought this also bought,flipkart,not_dark
+Looking for specific info?,amazon,not_dark
+Have a question?,amazon,not_dark
+See more product details,flipkart,not_dark
+View cart,amazon,not_dark
+Proceed to checkout,meesho,not_dark
+Continue shopping,flipkart,not_dark
+Save for later,amazon,not_dark
+Move to wishlist,amazon,not_dark
+Apply coupon,meesho,not_dark
+Enter promo code,flipkart,not_dark
+Bank Offer,flipkart,not_dark
+No Cost EMI,meesho,not_dark
+Cashback offer on SBI cards,flipkart,not_dark
+Exchange offer available,flipkart,not_dark
+List Price,meesho,not_dark
+You save: 30%,meesho,not_dark
+Inclusive of all taxes,amazon,not_dark
+MRP inclusive of all taxes,flipkart,not_dark
+Color: Black,meesho,not_dark
+Size: Medium,amazon,not_dark
+Quantity: 1,flipkart,not_dark
+Material: Cotton,amazon,not_dark
+Weight: 250g,meesho,not_dark
+Dimensions: 10 x 5 x 3 cm,flipkart,not_dark
+Pattern: Solid,amazon,not_dark
+Brand: Sony,meesho,not_dark
+Model: WH-1000XM5,meesho,not_dark
+Energy efficiency +3 more,meesho,not_dark
+Small Business,meesho,not_dark
 Only few left,flipkart,fake_urgency
 Only 1 left,flipkart,fake_urgency
 Only 2 left,flipkart,fake_urgency
 Only 3 left,flipkart,fake_urgency
 Only 4 left,flipkart,fake_urgency
 Only 5 left,flipkart,fake_urgency
-Saver Deal,flipkart,misdirection
-Delivery ₹68,meesho,hidden_costs
-Delivery ₹66,meesho,hidden_costs
-Bank Offer,flipkart,misdirection
-Discount,flipkart,not_dark
