@@ -48,6 +48,9 @@ const LABEL_DESCRIPTIONS = {
 let highlightsVisible = true;
 let currentTabUrl = '';
 let currentSite = 'unknown';
+let activeProductState = null;
+let activeHistoryState = [];
+let activeRange = '3m';
 
 // ── Tab Navigation ──────────────────────────────────────────
 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -199,77 +202,201 @@ function buildDetectionList(flagged) {
   });
 }
 
-// ── Smart Shopping Features: Price Graph, Comparison, Coupons ─
-function renderPriceGraph(url, title) {
-  const titleEl = document.getElementById('graph-prod-title');
-  if (title) titleEl.textContent = title;
-
-  // Realistic price range estimates based on store
-  let cur = 74999;
-  let low = 69999;
-  let high = 79900;
-
-  if (url.includes('iphone-16') || url.includes('iphone')) {
-    cur = 74999; low = 69999; high = 79900;
-  } else if (url.includes('laptop') || url.includes('macbook')) {
-    cur = 89990; low = 82490; high = 99900;
-  } else if (url.includes('shoes') || url.includes('sneaker')) {
-    cur = 3299; low = 2499; high = 4999;
-  } else {
-    cur = 24999; low = 21999; high = 27999;
-  }
-
-  document.getElementById('graph-cur-price').textContent = `₹${cur.toLocaleString('en-IN')}`;
-  document.getElementById('graph-low-price').textContent = `₹${low.toLocaleString('en-IN')}`;
-  document.getElementById('graph-high-price').textContent = `₹${high.toLocaleString('en-IN')}`;
-
-  const verdictBox = document.getElementById('verdict-box');
-  const verdictTitle = document.getElementById('verdict-title');
-  const verdictDesc = document.getElementById('verdict-desc');
-
-  const diffFromLow = ((cur - low) / low) * 100;
-  if (diffFromLow < 8) {
-    verdictBox.className = 'verdict-box';
-    verdictTitle.textContent = '🌟 Best Time to Buy (Historical Low)';
-    verdictDesc.textContent = `Current price is close to all-time low (₹${low.toLocaleString('en-IN')}). Buy with confidence!`;
-  } else {
-    verdictBox.className = 'verdict-box warning';
-    verdictTitle.textContent = '⚠️ Wait for Price Drop';
-    verdictDesc.textContent = `Current price is ₹${(cur - low).toLocaleString('en-IN')} higher than historical low. Set a Price Alert below.`;
+// ── Smart Shopping Features: Real Price Graph, Comparison, Coupons ─
+function formatShortDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  } catch {
+    return '';
   }
 }
 
-function renderStoreComparisons(curPrice = 74999) {
+function getRangeCutoff(range) {
+  const days = range === '1m' ? 30 : range === '3m' ? 90 : range === '6m' ? 180 : 365;
+  return Date.now() - days * 24 * 60 * 60 * 1000;
+}
+
+function drawPriceChart(history) {
+  const svg = document.getElementById('price-svg');
+  if (!svg) return;
+
+  const gradDef = `
+    <defs>
+      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#5855E5" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#5855E5" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  `;
+
+  if (!history || history.length === 0) {
+    svg.innerHTML = gradDef + `
+      <line x1="16" y1="55" x2="344" y2="55" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="180" y="48" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">No product price detected on this tab yet</text>
+    `;
+    return;
+  }
+
+  const prices = history.map(h => Number(h.price));
+  const minP = Math.min(...prices);
+  const maxP = Math.max(...prices);
+  const padX = 20;
+  const padTop = 18;
+  const padBottom = 26;
+  const width = 360 - padX * 2;
+  const height = 110 - padTop - padBottom;
+
+  if (history.length === 1) {
+    const y = padTop + height / 2;
+    const pStr = `₹${prices[0].toLocaleString('en-IN')}`;
+    const dStr = formatShortDate(history[0].recorded_at) || 'Today';
+    svg.innerHTML = gradDef + `
+      <line x1="${padX}" y1="${y}" x2="${360 - padX}" y2="${y}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 4"/>
+      <circle cx="180" cy="${y}" r="6" fill="#34d399" stroke="#0f172a" stroke-width="2.5"/>
+      <text x="180" y="${y - 14}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="Inter, sans-serif">${pStr} (${dStr})</text>
+      <text x="180" y="102" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">1st snapshot recorded — revisit later to see price changes</text>
+    `;
+    return;
+  }
+
+  const span = maxP - minP || Math.max(minP * 0.05, 1);
+  const pts = history.map((h, i) => {
+    const x = padX + (i / (history.length - 1)) * width;
+    const y = padTop + height - ((Number(h.price) - minP) / span) * height;
+    return { x, y, price: Number(h.price), date: h.recorded_at };
+  });
+
+  const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${110 - padBottom} L ${pts[0].x.toFixed(1)} ${110 - padBottom} Z`;
+  const last = pts[pts.length - 1];
+  const lowPt = pts.reduce((a, b) => (b.price < a.price ? b : a), pts[0]);
+
+  const firstDate = formatShortDate(pts[0].date);
+  const lastDate = formatShortDate(last.date);
+
+  svg.innerHTML = gradDef + `
+    <path d="${areaD}" fill="url(#chartGrad)"/>
+    <path d="${lineD}" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${lowPt.x.toFixed(1)}" cy="${lowPt.y.toFixed(1)}" r="4" fill="#34d399"/>
+    <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+    <text x="${padX}" y="102" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">${escapeHtml(firstDate)}</text>
+    <text x="${360 - padX}" y="102" text-anchor="end" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">${escapeHtml(lastDate)}</text>
+  `;
+}
+
+function renderPriceGraph(product, history, summary) {
+  const titleEl = document.getElementById('graph-prod-title');
+  const curEl = document.getElementById('graph-cur-price');
+  const lowEl = document.getElementById('graph-low-price');
+  const highEl = document.getElementById('graph-high-price');
+  const metaLabel = document.getElementById('chart-meta-label');
+  const verdictBox = document.getElementById('verdict-box');
+  const verdictIcon = document.getElementById('verdict-icon');
+  const verdictTitle = document.getElementById('verdict-title');
+  const verdictDesc = document.getElementById('verdict-desc');
+
+  if (!product && !summary) {
+    titleEl.textContent = 'Open a product page to track its real price';
+    curEl.textContent = '—';
+    lowEl.textContent = '—';
+    highEl.textContent = '—';
+    metaLabel.textContent = 'LIVE PRICE HISTORY';
+    verdictBox.className = 'verdict-box';
+    verdictIcon.textContent = '📊';
+    verdictTitle.textContent = 'No Product Detected';
+    verdictDesc.textContent = 'Browse a specific product page on Amazon, Flipkart, Myntra, Meesho or Croma. ShopShield automatically logs its real price.';
+    drawPriceChart([]);
+    return;
+  }
+
+  const cutoff = getRangeCutoff(activeRange);
+  const filtered = (history || []).filter(h => new Date(h.recorded_at).getTime() >= cutoff);
+  const chartData = filtered.length ? filtered : (history || []);
+
+  const prices = chartData.map(h => Number(h.price));
+  const cur = summary?.current ?? product?.price ?? prices[prices.length - 1] ?? 0;
+  const low = prices.length ? Math.min(...prices) : cur;
+  const high = prices.length ? Math.max(...prices) : cur;
+  const title = summary?.title || product?.title || 'Current Product';
+  const obsCount = chartData.length;
+
+  titleEl.textContent = title;
+  curEl.textContent = `₹${cur.toLocaleString('en-IN')}`;
+  lowEl.textContent = `₹${low.toLocaleString('en-IN')}`;
+  highEl.textContent = `₹${high.toLocaleString('en-IN')}`;
+  metaLabel.textContent = `LIVE HISTORY · ${obsCount} SNAPSHOT${obsCount === 1 ? '' : 'S'}`;
+
+  drawPriceChart(chartData);
+
+  if (obsCount <= 1) {
+    verdictBox.className = 'verdict-box';
+    verdictIcon.textContent = '🆕';
+    verdictTitle.textContent = 'Tracking Started for This Item';
+    const since = formatShortDate(summary?.trackingSince || new Date().toISOString());
+    const mrpNote = (summary?.mrp || product?.mrp) > cur
+      ? ` Listed MRP is ₹${(summary?.mrp || product?.mrp).toLocaleString('en-IN')}.`
+      : '';
+    verdictDesc.textContent = `First real snapshot recorded (${since}) at ₹${cur.toLocaleString('en-IN')}.${mrpNote} Price changes are logged automatically across visits.`;
+  } else {
+    const diffFromLow = low > 0 ? ((cur - low) / low) * 100 : 0;
+    if (diffFromLow <= 5) {
+      verdictBox.className = 'verdict-box';
+      verdictIcon.textContent = '🌟';
+      verdictTitle.textContent = 'At or Near Observed Low';
+      verdictDesc.textContent = `Current price ₹${cur.toLocaleString('en-IN')} is within 5% of the lowest recorded price (₹${low.toLocaleString('en-IN')}) across ${obsCount} snapshots.`;
+    } else {
+      verdictBox.className = 'verdict-box warning';
+      verdictIcon.textContent = '⚠️';
+      verdictTitle.textContent = 'Above Observed Low';
+      verdictDesc.textContent = `Currently ₹${(cur - low).toLocaleString('en-IN')} above the lowest recorded price (₹${low.toLocaleString('en-IN')}). Consider setting a Price Alert below.`;
+    }
+  }
+}
+
+function renderStoreComparisons(product) {
   const list = document.getElementById('compare-list');
+  const query = encodeURIComponent((product?.title || '').slice(0, 90));
+  const curSite = product?.site || currentSite;
+
   const stores = [
-    { name: 'Flipkart', price: curPrice - 1000, isLowest: true, delivery: 'Fast Delivery by Tomorrow', link: 'https://flipkart.com' },
-    { name: 'Amazon India', price: curPrice, isLowest: false, delivery: 'Prime 1-Day Delivery', link: 'https://amazon.in' },
-    { name: 'Croma', price: curPrice + 500, isLowest: false, delivery: 'Store Pickup or Delivery in 24h', link: 'https://croma.com' },
-    { name: 'Reliance Digital', price: curPrice + 990, isLowest: false, delivery: '2-3 Days Standard Delivery', link: 'https://reliancedigital.in' },
-    { name: 'Meesho', price: curPrice - 500, isLowest: false, delivery: 'Free Delivery', link: 'https://meesho.com' }
+    { key: 'amazon', name: 'Amazon India', delivery: 'Check live Prime price', link: query ? `https://www.amazon.in/s?k=${query}` : 'https://www.amazon.in' },
+    { key: 'flipkart', name: 'Flipkart', delivery: 'Check live sale price', link: query ? `https://www.flipkart.com/search?q=${query}` : 'https://www.flipkart.com' },
+    { key: 'croma', name: 'Croma', delivery: 'Store pickup & delivery', link: query ? `https://www.croma.com/searchB?q=${query}` : 'https://www.croma.com' },
+    { key: 'reliance', name: 'Reliance Digital', delivery: 'Check electronics offers', link: query ? `https://www.reliancedigital.in/search?q=${query}` : 'https://www.reliancedigital.in' },
+    { key: 'meesho', name: 'Meesho', delivery: 'Check budget listings', link: query ? `https://www.meesho.com/search?q=${query}` : 'https://www.meesho.com' }
   ];
 
   list.innerHTML = '';
   stores.forEach(s => {
+    const isCurrent = s.key === curSite && product?.price;
     const card = document.createElement('div');
-    card.className = `compare-card ${s.isLowest ? 'lowest' : ''}`;
+    card.className = `compare-card ${isCurrent ? 'lowest' : ''}`;
     card.innerHTML = `
       <div class="store-info">
         <div class="store-logo-box">${s.name.charAt(0)}</div>
         <div>
           <div class="store-name">${s.name}</div>
-          <div class="store-delivery">${s.delivery}</div>
+          <div class="store-delivery">${isCurrent ? 'Currently viewing here' : s.delivery}</div>
         </div>
       </div>
       <div class="store-price-action">
-        ${s.isLowest ? '<span class="store-lowest-tag">LOWEST PRICE</span><br/>' : ''}
-        <span class="store-price">₹${s.price.toLocaleString('en-IN')}</span>
-        <a href="${s.link}" target="_blank" class="btn-buy">Buy Now →</a>
+        ${isCurrent ? `<span class="store-lowest-tag">OPEN NOW</span><br/><span class="store-price">₹${Number(product.price).toLocaleString('en-IN')}</span>` : ''}
+        <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="btn-buy">${isCurrent ? 'Open →' : 'Search Live →'}</a>
       </div>
     `;
     list.appendChild(card);
   });
 }
+
+// Wire 1M / 3M / 6M / 1Y range filter buttons
+document.querySelectorAll('.range-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeRange = btn.getAttribute('data-range') || '3m';
+    renderPriceGraph(activeProductState, activeHistoryState, null);
+  });
+});
 
 function renderCoupons(site = 'flipkart') {
   const list = document.getElementById('coupon-list');
@@ -401,9 +528,14 @@ function render(data) {
   buildCategoryBreakdown(flagged);
   buildDetectionList(flagged);
 
-  // Render Smart Shopping Features
-  renderPriceGraph(url);
-  renderStoreComparisons();
+  // Render Smart Shopping Features using REAL product data from current tab
+  const productMatchesTab = data.activeProduct && data.activeProduct.url === url;
+  activeProductState = productMatchesTab ? data.activeProduct : null;
+  activeHistoryState = productMatchesTab ? (data.activePriceHistory || []) : [];
+  const activeSummary = productMatchesTab ? (data.activePriceSummary || null) : null;
+
+  renderPriceGraph(activeProductState, activeHistoryState, activeSummary);
+  renderStoreComparisons(activeProductState);
   renderCoupons(site);
 }
 
@@ -474,13 +606,16 @@ document.getElementById('btn-rescan').addEventListener('click', () => {
       }
 
       setTimeout(() => {
-        chrome.storage.local.get(['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError'], (data) => {
-          if (data.apiError) {
-            setStatus('error', 'API offline. Using local AI pattern rules.');
+        chrome.storage.local.get(
+          ['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError', 'activeProduct', 'activePriceHistory', 'activePriceSummary'],
+          (data) => {
+            if (data.apiError) {
+              setStatus('error', 'API offline. Using local AI pattern rules.');
+            }
+            render(data);
           }
-          render(data);
-        });
-      }, 1200);
+        );
+      }, 1400);
     });
   });
 });
@@ -517,26 +652,33 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     document.getElementById('total-count').textContent = '0';
     document.getElementById('high-count').textContent = '0';
     document.getElementById('scanned-count').textContent = '0';
-    renderStoreComparisons();
+    renderPriceGraph(null, [], null);
+    renderStoreComparisons(null);
     renderCoupons('unknown');
     return;
   }
 
-  chrome.storage.local.get(['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError'], (data) => {
-    if (data.url && data.url === tabUrl) {
-      if (data.apiError) {
-        setStatus('error', 'API offline. Using client-side rule engine.');
+  chrome.storage.local.get(
+    ['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError', 'activeProduct', 'activePriceHistory', 'activePriceSummary'],
+    (data) => {
+      if (data.url && data.url === tabUrl && data.timestamp) {
+        if (data.apiError) {
+          setStatus('error', 'API offline. Using client-side rule engine.');
+        }
+        render(data);
+      } else {
+        setStatus('scanning', 'Scanning page & logging live price...');
+        sendMessageWithFallback(tab.id, { action: 'rescan' }, () => {
+          setTimeout(() => {
+            chrome.storage.local.get(
+              ['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError', 'activeProduct', 'activePriceHistory', 'activePriceSummary'],
+              (freshData) => {
+                render(freshData);
+              }
+            );
+          }, 1600);
+        });
       }
-      render(data);
-    } else {
-      setStatus('scanning', 'Scanning page...');
-      sendMessageWithFallback(tab.id, { action: 'rescan' }, (response, error) => {
-        setTimeout(() => {
-          chrome.storage.local.get(['flagged', 'site', 'url', 'scannedCount', 'timestamp', 'apiError'], (freshData) => {
-            render(freshData);
-          });
-        }, 1500);
-      });
     }
-  });
+  );
 });

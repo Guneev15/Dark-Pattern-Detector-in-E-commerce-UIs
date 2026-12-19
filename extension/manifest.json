@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ShopShield — AI Dark Pattern Detector & Price Tracker",
   "short_name": "ShopShield",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Detect CCPA 2023 deceptive dark patterns in real time, track prices, compare stores & find coupons on Amazon, Flipkart, Myntra & more.",
   "homepage_url": "https://shopshield.tguneev.workers.dev/",
   "icons": {

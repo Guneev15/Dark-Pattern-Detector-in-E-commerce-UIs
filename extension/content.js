@@ -1,6 +1,13 @@
 // ── ShopShield AI · Content Script (Manifest V3) ──────────────────────────
-const API_URL = "https://shopshield.tguneev.workers.dev/api/predict";
-const WEB_APP_URL = "https://shopshield.tguneev.workers.dev";
+const API_BASE = "https://shopshield.tguneev.workers.dev";
+const API_URL = `${API_BASE}/api/predict`;
+const PRICE_API_URL = `${API_BASE}/api/price-history`;
+
+// ── Clean up any legacy widget left behind before reload ───────────────────
+const removeLegacyWidgets = () => {
+  const legacy = document.getElementById("buyhatke-floating-widget");
+  if (legacy) legacy.remove();
+};
 
 // ── Site Detection (all supported stores) ──────────────────────────────────
 const getSite = () => {
@@ -15,6 +22,281 @@ const getSite = () => {
   if (host.includes("nykaa")) return "nykaa";
   return "unknown";
 };
+
+// ── Canonical Product Key Generator ────────────────────────────────────────
+function getProductKey(site, rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (site === "amazon") {
+      const m = u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+      if (m) return `amazon:${m[1].toUpperCase()}`;
+    }
+    if (site === "flipkart") {
+      const pid = u.searchParams.get("pid");
+      if (pid) return `flipkart:${pid}`;
+    }
+    if (site === "myntra") {
+      const m = u.pathname.match(/\/(\d{5,})\/buy/i);
+      if (m) return `myntra:${m[1]}`;
+    }
+    if (site === "meesho") {
+      const m = u.pathname.match(/\/p\/([a-z0-9]+)/i);
+      if (m) return `meesho:${m[1]}`;
+    }
+    if (site === "croma") {
+      const m = u.pathname.match(/\/p\/(\d+)/i);
+      if (m) return `croma:${m[1]}`;
+    }
+    if (site === "ajio") {
+      const m = u.pathname.match(/\/p\/([a-z0-9_-]+)/i);
+      if (m) return `ajio:${m[1]}`;
+    }
+    const cleanPath = u.pathname.replace(/\/+$/, "").toLowerCase();
+    return cleanPath && cleanPath !== "/" ? `${site}:${cleanPath.slice(0, 140)}` : null;
+  } catch {
+    return null;
+  }
+}
+
+// ── Live Price & Product Extraction ────────────────────────────────────────
+function parseRupeePrice(text) {
+  if (!text) return 0;
+  const cleaned = String(text).replace(/[^\d.]/g, "");
+  if (!cleaned) return 0;
+  const num = parseFloat(cleaned);
+  return Number.isFinite(num) && num >= 1 && num <= 50000000 ? Math.round(num) : 0;
+}
+
+function firstText(selectors) {
+  for (const sel of selectors) {
+    try {
+      const el = document.querySelector(sel);
+      const t = el?.textContent?.replace(/\s+/g, " ").trim();
+      if (t) return t;
+    } catch {
+      // skip invalid selector
+    }
+  }
+  return "";
+}
+
+function firstAttr(selectors, attr) {
+  for (const sel of selectors) {
+    try {
+      const el = document.querySelector(sel);
+      const v = el?.getAttribute(attr)?.trim();
+      if (v) return v;
+    } catch {
+      // skip
+    }
+  }
+  return "";
+}
+
+function extractFromJsonLd() {
+  const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+  for (const script of scripts) {
+    try {
+      const data = JSON.parse(script.textContent || "");
+      const nodes = Array.isArray(data) ? data : data["@graph"] ? data["@graph"] : [data];
+      for (const node of nodes) {
+        if (!node || typeof node !== "object") continue;
+        const type = String(node["@type"] || "");
+        if (!type.toLowerCase().includes("product")) continue;
+        const offers = Array.isArray(node.offers) ? node.offers[0] : node.offers;
+        const price = parseRupeePrice(offers?.price ?? offers?.lowPrice);
+        const title = typeof node.name === "string" ? node.name.trim() : "";
+        const image = Array.isArray(node.image) ? node.image[0] : typeof node.image === "string" ? node.image : "";
+        if (title || price > 0) {
+          return { title, price, image };
+        }
+      }
+    } catch {
+      // skip malformed JSON-LD
+    }
+  }
+  return { title: "", price: 0, image: "" };
+}
+
+function extractProductInfo() {
+  const site = getSite();
+  const productKey = getProductKey(site, window.location.href);
+  const ld = extractFromJsonLd();
+
+  let title = "";
+  let price = 0;
+  let mrp = 0;
+  let image = "";
+
+  if (site === "amazon") {
+    title = firstText(["#productTitle", "#title", "h1.a-size-large"]);
+    price = parseRupeePrice(
+      firstText([
+        "#corePriceDisplay_desktop_feature_div .a-price .a-offscreen",
+        "#corePrice_feature_div .a-price .a-offscreen",
+        "#priceblock_ourprice",
+        "#priceblock_dealprice",
+        ".priceToPay .a-offscreen",
+        ".apexPriceToPay .a-offscreen",
+        ".a-price .a-offscreen"
+      ])
+    );
+    mrp = parseRupeePrice(
+      firstText([
+        "#corePriceDisplay_desktop_feature_div .basisPrice .a-offscreen",
+        ".a-text-price .a-offscreen",
+        "#priceblock_listprice"
+      ])
+    );
+    image = firstAttr(["#landingImage", "#imgTagWrapperId img"], "src");
+  } else if (site === "flipkart") {
+    title = firstText(["span.VU-ZEz", "span.B_NuCI", "h1._6EBuvT", "h1"]);
+    price = parseRupeePrice(
+      firstText([
+        "div.Nx9bqj.CxhGGd",
+        "div._30jeq3._16Jk6d",
+        "div.Nx9bqj",
+        "div._30jeq3"
+      ])
+    );
+    mrp = parseRupeePrice(
+      firstText([
+        "div.yRaY8j.A6+E6v",
+        "div._3I9_wc._2p6lqe",
+        "div.yRaY8j"
+      ])
+    );
+    image = firstAttr(["img.DByuf4", "img._396cs4", "img._2r_T1I"], "src");
+  } else if (site === "meesho") {
+    title = firstText(["span[class*='ProductTitle']", "h1"]);
+    price = parseRupeePrice(firstText(["h4[class*='Price']", "h4", "[class*='sellingPrice']"]));
+    mrp = parseRupeePrice(firstText(["p[class*='strikethrough']", "del", "s"]));
+  } else if (site === "myntra") {
+    const brand = firstText(["h1.pdp-title"]);
+    const name = firstText(["h1.pdp-name"]);
+    title = [brand, name].filter(Boolean).join(" ") || firstText(["h1"]);
+    price = parseRupeePrice(firstText(["span.pdp-price strong", "span.pdp-price"]));
+    mrp = parseRupeePrice(firstText(["span.pdp-mrp s", "span.pdp-mrp"]));
+  } else if (site === "croma") {
+    title = firstText(["h1.pd-title", "h1"]);
+    price = parseRupeePrice(firstText(["span.amount", "[data-testid='new-price']"]));
+    mrp = parseRupeePrice(firstText(["span.old-price", "[data-testid='old-price']"]));
+  } else if (site === "tatacliq") {
+    title = firstText(["h1[class*='ProductDetails']", "h1"]);
+    price = parseRupeePrice(firstText(["[class*='discountedPrice']", "h3[class*='price']"]));
+    mrp = parseRupeePrice(firstText(["[class*='mrp']", "del"]));
+  } else if (site === "ajio") {
+    title = firstText(["h1.prod-name", "h1"]);
+    price = parseRupeePrice(firstText(["div.prod-sp", "[class*='prod-price']"]));
+    mrp = parseRupeePrice(firstText(["span.prod-cp", "del"]));
+  } else if (site === "nykaa") {
+    title = firstText(["h1.css-1gc4x7i", "h1"]);
+    price = parseRupeePrice(firstText(["span.css-1jczs19", "[class*='price']"]));
+    mrp = parseRupeePrice(firstText(["span.css-u05rr", "del"]));
+  }
+
+  // Fallback to JSON-LD and OpenGraph / document metadata
+  if (!title) title = ld.title || firstAttr(['meta[property="og:title"]', 'meta[name="twitter:title"]'], "content") || document.title;
+  if (!price) price = ld.price || parseRupeePrice(firstAttr(['meta[property="product:price:amount"]', 'meta[property="og:price:amount"]'], "content"));
+  if (!image) image = ld.image || firstAttr(['meta[property="og:image"]'], "content");
+
+  title = title.replace(/\s+/g, " ").replace(/\|.*$/, "").replace(/:\s*Amazon\.in.*$/i, "").trim().slice(0, 200);
+
+  if (!price || !productKey) return null;
+
+  return {
+    product_key: productKey,
+    title: title || "Current Product",
+    price,
+    mrp: mrp > price ? mrp : 0,
+    site,
+    url: window.location.href,
+    image: image && image.startsWith("http") ? image : ""
+  };
+}
+
+// ── Record & Fetch Real Price History (Local + Cloudflare D1) ──────────────
+async function syncPriceHistory(product) {
+  if (!product) return null;
+
+  const storageKey = `ph:${product.product_key}`;
+  let localHistory = [];
+  try {
+    if (chrome?.storage?.local) {
+      const existing = await chrome.storage.local.get([storageKey]);
+      localHistory = Array.isArray(existing[storageKey]) ? existing[storageKey] : [];
+    }
+  } catch {
+    localHistory = [];
+  }
+
+  // Append local observation if price changed or > 6 hours since last local snapshot
+  const lastLocal = localHistory[localHistory.length - 1];
+  const sixHoursMs = 6 * 60 * 60 * 1000;
+  if (
+    !lastLocal ||
+    Math.abs(lastLocal.price - product.price) >= 1 ||
+    Date.now() - new Date(lastLocal.recorded_at).getTime() >= sixHoursMs
+  ) {
+    localHistory.push({
+      title: product.title,
+      price: product.price,
+      mrp: product.mrp,
+      site: product.site,
+      url: product.url,
+      image: product.image,
+      recorded_at: new Date().toISOString()
+    });
+    if (localHistory.length > 365) localHistory = localHistory.slice(-365);
+  }
+
+  let serverData = null;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(PRICE_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(product),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) serverData = await res.json();
+  } catch {
+    // Offline fallback uses local history
+  }
+
+  const history = serverData?.history?.length ? serverData.history : localHistory;
+  const prices = history.map((h) => h.price);
+  const summary = serverData?.summary || {
+    title: product.title,
+    site: product.site,
+    url: product.url,
+    image: product.image,
+    current: product.price,
+    mrp: product.mrp,
+    low: Math.min(...prices),
+    high: Math.max(...prices),
+    avg: Math.round(prices.reduce((a, b) => a + b, 0) / prices.length),
+    observations: history.length,
+    trackingSince: history[0]?.recorded_at || new Date().toISOString()
+  };
+
+  try {
+    if (chrome?.storage?.local) {
+      await chrome.storage.local.set({
+        [storageKey]: history,
+        activeProduct: product,
+        activePriceHistory: history,
+        activePriceSummary: summary
+      });
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  return { product, history, summary };
+}
 
 // ── Label Config ───────────────────────────────────────────────────────────
 const LABEL_COLORS = {
@@ -64,7 +346,7 @@ const LOCAL_RULES = [
   [/(free\s+trial|trial).*(auto|card\s+required|charged|billing\s+starts|converts?)/i, "forced_continuity", 0.86],
   [/(call|email|visit\s+store|contact)\s+.*(cancel|unsubscribe|opt\s+out)/i, "roach_motel", 0.88],
   [/(can.?t|cannot)\s+(cancel|unsubscribe|delete|remove)\s+(online|from\s+app)/i, "roach_motel", 0.85],
-  [/(recommended|suggested|best\s+value)\s+(plan|option|tier)\s+(pre[- ]selected|highlighted)/i, "misdirection", 0.82],
+  [/(recommended|suggested|best\s+value)\s+(plan|option|tier)\s+(pre[- ]?selected|highlighted)/i, "misdirection", 0.82],
   [/most\s+customers?\s+(choose|prefer|select|pick)/i, "misdirection", 0.80]
 ];
 
@@ -96,6 +378,16 @@ const isPriceOnly = (text) => {
   return pricePattern.test(text) || discountPattern.test(text) || justPrice.test(text);
 };
 
+// ── Escape HTML Helper ─────────────────────────────────────────────────────
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 // ── Tooltip Component ──────────────────────────────────────────────────────
 function createTooltip() {
   if (document.getElementById("shopshield-tooltip")) return;
@@ -124,10 +416,7 @@ function createTooltip() {
       transition: opacity 0.15s ease, transform 0.15s ease;
       transform: translateY(4px);
     }
-    #shopshield-tooltip.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    #shopshield-tooltip.visible { opacity: 1; transform: translateY(0); }
     #shopshield-tooltip-inner {
       background: #0f172a;
       border: 1px solid rgba(99, 102, 241, 0.35);
@@ -269,6 +558,7 @@ const extractElements = () => {
 
 // ── Flag Elements ──────────────────────────────────────────────────────────
 const flagElements = async () => {
+  removeLegacyWidgets();
   createTooltip();
 
   const items = extractElements();
@@ -376,14 +666,15 @@ function clearHighlights() {
   });
 }
 
-// ── On-Page Floating ShopShield Widget ─────────────────────────────────────
-function injectFloatingWidget(flagged = []) {
+// ── On-Page Floating ShopShield Widget (100% Real Page Data) ───────────────
+function injectFloatingWidget(flagged = [], priceInfo = null) {
+  removeLegacyWidgets();
   const existing = document.getElementById("shopshield-floating-widget");
   if (existing) existing.remove();
 
   const flaggedCount = flagged.length;
-  const highCount = flagged.filter((f) => f.severity === "high").length;
   const siteName = getSite().toUpperCase();
+  const summary = priceInfo?.summary || null;
 
   const widget = document.createElement("div");
   widget.id = "shopshield-floating-widget";
@@ -398,6 +689,34 @@ function injectFloatingWidget(flagged = []) {
   const badgeBg = flaggedCount > 0 ? "#ef4444" : "#10b981";
   const badgeText = flaggedCount > 0 ? `${flaggedCount} Trap${flaggedCount === 1 ? "" : "s"}` : "Clean";
   const badgeColor = flaggedCount > 0 ? "#ffffff" : "#052e16";
+
+  const priceBlock = summary
+    ? `
+      <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:6px;">
+        <div style="font-size:11px; color:#e2e8f0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+          ${escapeHtml(summary.title)}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">Live Price</div>
+            <div style="font-size:17px; font-weight:900; color:#34d399;">₹${Number(summary.current).toLocaleString("en-IN")}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">Observed Low</div>
+            <div style="font-size:12px; font-weight:800; color:#38bdf8;">₹${Number(summary.low).toLocaleString("en-IN")} · ${summary.observations}pt</div>
+          </div>
+        </div>
+      </div>
+    `
+    : `
+      <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:10px; font-size:11px; color:#94a3b8;">
+        Open any product page to log its live price &amp; build real price history.
+      </div>
+    `;
+
+  const compareUrl = summary
+    ? `${API_BASE}/compare?q=${encodeURIComponent(summary.title.slice(0, 80))}`
+    : `${API_BASE}/shield`;
 
   widget.innerHTML = `
     <div id="ss-widget-pill" style="
@@ -425,7 +744,7 @@ function injectFloatingWidget(flagged = []) {
       position: absolute;
       bottom: 48px;
       right: 0;
-      width: 300px;
+      width: 310px;
       background: #0f172a;
       border: 1px solid rgba(99,102,241,0.35);
       border-radius: 16px;
@@ -436,33 +755,28 @@ function injectFloatingWidget(flagged = []) {
       gap: 11px;
     ">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:9px;">
-        <div style="font-weight:800; font-size:13px; color:#ffffff;">ShopShield AI · ${siteName}</div>
+        <div style="font-weight:800; font-size:13px; color:#ffffff;">🛡️ ShopShield AI · ${siteName}</div>
         <button id="ss-close-btn" style="background:none; border:none; color:#94a3b8; font-size:15px; cursor:pointer;">✕</button>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:9px;">
-          <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">Patterns Found</div>
-          <div style="font-size:18px; font-weight:900; color:${flaggedCount > 0 ? "#f87171" : "#34d399"};">${flaggedCount}</div>
-        </div>
-        <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:9px;">
-          <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">High Severity</div>
-          <div style="font-size:18px; font-weight:900; color:${highCount > 0 ? "#fb923c" : "#cbd5e1"};">${highCount}</div>
-        </div>
-      </div>
+      ${priceBlock}
 
       <div style="font-size:11px; line-height:1.45; color:#cbd5e1; background:rgba(79,70,229,0.14); border-left:3px solid #6366f1; padding:8px 10px; border-radius:6px;">
         ${
           flaggedCount > 0
-            ? `Detected ${flaggedCount} potential CCPA 2023 dark pattern signal(s) on this page. Hover highlighted elements for details.`
-            : "No manipulative countdowns, hidden fee warnings, or confirmshaming cues detected on this page."
+            ? `⚠️ Detected <strong>${flaggedCount}</strong> deceptive UI pattern(s) on this page. Hover highlighted elements for details.`
+            : "🛡️ No manipulative countdowns, hidden fee warnings, or confirmshaming cues detected on this page."
         }
       </div>
 
-      <a href="${WEB_APP_URL}/shield" target="_blank" rel="noopener noreferrer" style="
+      <div style="font-size:10px; color:#94a3b8; text-align:center;">
+        Click the ShopShield toolbar icon for the live chart &amp; breakdown.
+      </div>
+
+      <a href="${compareUrl}" target="_blank" rel="noopener noreferrer" style="
         display:block; text-align:center; background:#4f46e5; color:#ffffff; text-decoration:none;
         padding:8px 10px; border-radius:9px; font-size:11px; font-weight:700;
-      ">Open Shield Workbench →</a>
+      ">${summary ? "Compare This Item →" : "Open Shield Workbench →"}</a>
     </div>
   `;
 
@@ -493,19 +807,36 @@ function toggleHighlights(visible) {
   });
 }
 
+// ── Combined Scan Pipeline ─────────────────────────────────────────────────
+async function runFullScan() {
+  const product = extractProductInfo();
+  const [flagged, priceInfo] = await Promise.all([
+    flagElements(),
+    product ? syncPriceHistory(product) : Promise.resolve(null)
+  ]);
+
+  if (!product && chrome?.storage?.local) {
+    chrome.storage.local.remove(["activeProduct", "activePriceHistory", "activePriceSummary"]);
+  }
+
+  injectFloatingWidget(flagged, priceInfo);
+  return { flagged, priceInfo };
+}
+
 // ── Message Listener ───────────────────────────────────────────────────────
 if (chrome && chrome.runtime && chrome.runtime.onMessage) {
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg.action === "rescan") {
       clearHighlights();
-      flagElements()
-        .then((flagged) => {
-          injectFloatingWidget(flagged);
-          sendResponse({ status: "done", count: flagged.length });
-        })
-        .catch(() => {
-          sendResponse({ status: "error" });
-        });
+      runFullScan()
+        .then(({ flagged }) => sendResponse({ status: "done", count: flagged.length }))
+        .catch(() => sendResponse({ status: "error" }));
+      return true;
+    }
+
+    if (msg.action === "getProductInfo") {
+      const product = extractProductInfo();
+      sendResponse({ product });
       return true;
     }
 
@@ -516,7 +847,14 @@ if (chrome && chrome.runtime && chrome.runtime.onMessage) {
   });
 }
 
-// ── Auto-Run on Load ───────────────────────────────────────────────────────
-flagElements()
-  .then((flagged) => injectFloatingWidget(flagged))
-  .catch(() => injectFloatingWidget([]));
+// ── Auto-Run on Load & Detect SPA Navigation ───────────────────────────────
+let lastScannedUrl = window.location.href;
+runFullScan().catch(() => injectFloatingWidget([], null));
+
+setInterval(() => {
+  if (window.location.href !== lastScannedUrl) {
+    lastScannedUrl = window.location.href;
+    clearHighlights();
+    setTimeout(() => runFullScan().catch(() => {}), 800);
+  }
+}, 1500);

@@ -655,26 +655,26 @@
   <!-- TAB 2: PRICE GRAPH -->
   <div class="tab-panel" id="panel-graph">
     <div class="product-hero-card">
-      <div class="product-title" id="graph-prod-title">Apple iPhone 16 / Product Price Tracker</div>
+      <div class="product-title" id="graph-prod-title">Open a product page to view its live price</div>
       <div class="price-stats-row">
         <div>
           <div class="p-label">Current</div>
-          <div class="p-val p-cur" id="graph-cur-price">₹74,999</div>
+          <div class="p-val p-cur" id="graph-cur-price">—</div>
         </div>
         <div>
-          <div class="p-label">Lowest</div>
-          <div class="p-val p-low" id="graph-low-price">₹69,999</div>
+          <div class="p-label">Observed Low</div>
+          <div class="p-val p-low" id="graph-low-price">—</div>
         </div>
         <div>
-          <div class="p-label">Highest</div>
-          <div class="p-val p-high" id="graph-high-price">₹79,900</div>
+          <div class="p-label">Observed High</div>
+          <div class="p-val p-high" id="graph-high-price">—</div>
         </div>
       </div>
     </div>
 
     <div class="chart-container">
       <div class="chart-header">
-        <span style="font-size:11px;font-weight:700;color:#94a3b8;">PRICE HISTORY</span>
+        <span style="font-size:11px;font-weight:700;color:#94a3b8;" id="chart-meta-label">LIVE PRICE HISTORY</span>
         <div class="range-selector">
           <button class="range-btn" data-range="1m">1M</button>
           <button class="range-btn active" data-range="3m">3M</button>
@@ -689,18 +689,14 @@
             <stop offset="100%" stop-color="#5855E5" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <path d="M 10 90 L 70 80 L 130 95 L 190 60 L 250 40 L 310 50 L 350 45" fill="none" stroke="#5855E5" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M 10 90 L 70 80 L 130 95 L 190 60 L 250 40 L 310 50 L 350 45 L 350 110 L 10 110 Z" fill="url(#chartGrad)"/>
-        <circle cx="350" cy="45" r="4.5" fill="#38bdf8" stroke="#111422" stroke-width="2"/>
-        <circle cx="190" cy="60" r="3.5" fill="#34d399"/>
       </svg>
     </div>
 
     <div class="verdict-box" id="verdict-box">
-      <div class="verdict-icon">💡</div>
+      <div class="verdict-icon" id="verdict-icon">📊</div>
       <div>
-        <div class="verdict-title" id="verdict-title">Genuine Discount (Safe to Buy)</div>
-        <div class="verdict-desc" id="verdict-desc">Current price is only 5% higher than all-time low. No artificial price hike detected prior to this sale.</div>
+        <div class="verdict-title" id="verdict-title">Tracking Ready</div>
+        <div class="verdict-desc" id="verdict-desc">Visit any product page on Amazon, Flipkart, Myntra, Meesho or Croma to record its live price and build real history.</div>
       </div>
     </div>
   </div>
@@ -742,7 +738,7 @@
 
   <!-- Global Footer -->
   <div id="footer">
-    <span>ShopShield AI v3.0 · CCPA 2023 Guard</span>
+    <span>ShopShield AI v3.1 · CCPA 2023 Guard</span>
     <a href="https://shopshield.tguneev.workers.dev" target="_blank" rel="noopener noreferrer">Open Web App →</a>
   </div>
 

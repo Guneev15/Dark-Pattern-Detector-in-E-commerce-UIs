@@ -41,3 +41,17 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
   email TEXT NOT NULL UNIQUE,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS price_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_key TEXT NOT NULL,
+  title TEXT NOT NULL,
+  price REAL NOT NULL,
+  mrp REAL DEFAULT 0,
+  site TEXT NOT NULL DEFAULT 'unknown',
+  url TEXT DEFAULT '',
+  image TEXT DEFAULT '',
+  recorded_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_price_history_key ON price_history(product_key, recorded_at);

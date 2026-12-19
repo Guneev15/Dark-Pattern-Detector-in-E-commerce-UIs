@@ -290,6 +290,167 @@ export default {
         }, 201);
       }
 
+      // ── GET / POST /api/price-history ────────────────────────
+      if (pathname === '/api/price-history' && request.method === 'GET') {
+        const key = sanitizeString(url.searchParams.get('key'), 220);
+        if (!key) {
+          return jsonResponse({ error: 'Missing "key" query parameter.' }, 400);
+        }
+        if (!env.DB) {
+          return jsonResponse({ product_key: key, history: [], summary: null });
+        }
+
+        const rows = await env.DB.prepare(
+          'SELECT title, price, mrp, site, url, image, recorded_at FROM price_history WHERE product_key = ? ORDER BY recorded_at ASC LIMIT 365'
+        )
+          .bind(key)
+          .all<{
+            title: string;
+            price: number;
+            mrp: number;
+            site: string;
+            url: string;
+            image: string;
+            recorded_at: string;
+          }>();
+
+        const history = rows.results ?? [];
+        if (history.length === 0) {
+          return jsonResponse({ product_key: key, history: [], summary: null });
+        }
+
+        const prices = history.map((h) => h.price);
+        const latest = history[history.length - 1];
+        const sum = prices.reduce((a, b) => a + b, 0);
+
+        return jsonResponse({
+          product_key: key,
+          history,
+          summary: {
+            title: latest.title,
+            site: latest.site,
+            url: latest.url,
+            image: latest.image,
+            current: latest.price,
+            mrp: latest.mrp || 0,
+            low: Math.min(...prices),
+            high: Math.max(...prices),
+            avg: Math.round(sum / prices.length),
+            observations: history.length,
+            trackingSince: history[0].recorded_at,
+          },
+        });
+      }
+
+      if (pathname === '/api/price-history' && request.method === 'POST') {
+        const body = (await request.json().catch(() => null)) as {
+          product_key?: unknown;
+          title?: unknown;
+          price?: unknown;
+          mrp?: unknown;
+          site?: unknown;
+          url?: unknown;
+          image?: unknown;
+        } | null;
+
+        const productKey = sanitizeString(body?.product_key, 220);
+        const title = sanitizeString(body?.title, 260);
+        const site = sanitizeString(body?.site, 40).toLowerCase() || 'unknown';
+        const pageUrl = sanitizeString(body?.url, 500);
+        const image = sanitizeString(body?.image, 500);
+        const price = Number(body?.price);
+        const mrpRaw = Number(body?.mrp);
+        const mrp = Number.isFinite(mrpRaw) && mrpRaw > price ? mrpRaw : 0;
+
+        if (!productKey || !title || !Number.isFinite(price) || price <= 0 || price > 50000000) {
+          return jsonResponse({ error: 'Provide valid product_key, title, and positive price.' }, 400);
+        }
+
+        let history: Array<{
+          title: string;
+          price: number;
+          mrp: number;
+          site: string;
+          url: string;
+          image: string;
+          recorded_at: string;
+        }> = [];
+
+        if (env.DB) {
+          const latestRow = await env.DB.prepare(
+            'SELECT price, recorded_at FROM price_history WHERE product_key = ? ORDER BY recorded_at DESC LIMIT 1'
+          )
+            .bind(productKey)
+            .first<{ price: number; recorded_at: string }>();
+
+          const latestTime = latestRow ? new Date(latestRow.recorded_at + 'Z').getTime() : 0;
+          const sixHoursMs = 6 * 60 * 60 * 1000;
+          const isDuplicateRecent =
+            latestRow &&
+            Math.abs(latestRow.price - price) < 0.01 &&
+            Date.now() - latestTime < sixHoursMs;
+
+          if (!isDuplicateRecent) {
+            await env.DB.prepare(
+              'INSERT INTO price_history (product_key, title, price, mrp, site, url, image) VALUES (?, ?, ?, ?, ?, ?, ?)'
+            )
+              .bind(productKey, title, price, mrp, site, pageUrl, image)
+              .run();
+          }
+
+          const rows = await env.DB.prepare(
+            'SELECT title, price, mrp, site, url, image, recorded_at FROM price_history WHERE product_key = ? ORDER BY recorded_at ASC LIMIT 365'
+          )
+            .bind(productKey)
+            .all<{
+              title: string;
+              price: number;
+              mrp: number;
+              site: string;
+              url: string;
+              image: string;
+              recorded_at: string;
+            }>();
+          history = rows.results ?? [];
+        } else {
+          history = [
+            {
+              title,
+              price,
+              mrp,
+              site,
+              url: pageUrl,
+              image,
+              recorded_at: new Date().toISOString(),
+            },
+          ];
+        }
+
+        const prices = history.map((h) => h.price);
+        const latest = history[history.length - 1];
+        const sum = prices.reduce((a, b) => a + b, 0);
+
+        logEvent('info', 'price_history_recorded', { site, price, observations: history.length });
+
+        return jsonResponse({
+          product_key: productKey,
+          history,
+          summary: {
+            title: latest.title,
+            site: latest.site,
+            url: latest.url,
+            image: latest.image,
+            current: latest.price,
+            mrp: latest.mrp || 0,
+            low: Math.min(...prices),
+            high: Math.max(...prices),
+            avg: Math.round(sum / prices.length),
+            observations: history.length,
+            trackingSince: history[0].recorded_at,
+          },
+        });
+      }
+
       // ── POST /api/newsletter ─────────────────────────────────
       if (pathname === '/api/newsletter' && request.method === 'POST') {
         const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
