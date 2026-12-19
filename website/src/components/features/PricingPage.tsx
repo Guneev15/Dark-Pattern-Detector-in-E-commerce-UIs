@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Shield, Sparkles, Building2, ArrowRight, Code2, Zap } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 
 interface PricingPageProps {
   onNavigate: (view: string) => void;
@@ -10,153 +10,122 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
 
   const tiers = [
     {
-      name: 'Consumer Free',
-      tagline: 'Everything everyday shoppers need to stay protected.',
+      name: 'Free',
+      tagline: 'Everyday protection for online shoppers.',
       price: '₹0',
       period: 'forever',
-      badge: 'Most Popular',
       highlight: false,
-      cta: 'Install Free Extension',
+      cta: 'Install extension',
       ctaAction: () => onNavigate('download'),
       features: [
-        'Real-time 8-class Dark Pattern Shield',
-        'Amazon, Flipkart, Myntra, Meesho & Croma support',
-        'On-page deceptive countdown & fee highlights',
+        'Real-time 8-class dark pattern detection',
+        'Live product price tracking & chart',
+        'Cross-store comparison links',
         'Up to 10 active price drop alerts',
-        'Verified coupon scanner & copy tool',
-        'Zero personal browsing data sold',
+        'Built-in offline rule engine',
       ],
     },
     {
-      name: 'ShopShield Pro',
-      tagline: 'Power savings & automated auditing for frequent buyers.',
+      name: 'Pro',
+      tagline: 'Extended history and unlimited alerts for frequent buyers.',
       price: annual ? '₹149' : '₹199',
       period: '/ month',
-      badge: 'Best Value',
       highlight: true,
-      cta: 'Start 14-Day Free Trial',
+      cta: 'Request Pro access',
       ctaAction: () => onNavigate('contact'),
       features: [
-        'Everything in Consumer Free',
-        'Unlimited price drop alerts (Email & WhatsApp)',
+        'Everything in Free',
+        'Unlimited price drop alerts',
         '365-day CSV price history exports',
-        'Spend Lens stealth surcharge monthly audit',
-        'Priority DistilBERT deep-context classification',
-        'Family sharing (up to 4 Chrome profiles)',
+        'Monthly hidden surcharge summary',
+        'Up to 4 browser profiles',
       ],
     },
     {
-      name: 'Enterprise & Compliance API',
-      tagline: 'For D2C brands, marketplaces, legal teams & regulators.',
+      name: 'API',
+      tagline: 'Compliance auditing for e-commerce teams and legal reviewers.',
       price: annual ? '₹14,999' : '₹19,999',
       period: '/ month',
-      badge: 'B2B SaaS',
       highlight: false,
-      cta: 'Contact Sales & API Access',
+      cta: 'Contact sales',
       ctaAction: () => onNavigate('contact'),
       features: [
-        'Dedicated REST API (/api/predict & batch scans)',
-        'India CCPA 2023 compliance audit PDF reports',
-        'CI/CD UI copy linting webhook integration',
-        '1M API classifications / month included',
-        'SLA 99.9% uptime on Cloudflare Global Edge',
-        'Custom rule-set tuning & dedicated support',
+        'Dedicated REST API (/api/predict)',
+        'CCPA 2023 audit reports',
+        'CI/CD UI copy linting webhook',
+        '1M classifications / month',
+        'Cloudflare Edge deployment SLA',
       ],
     },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[#4F46E5]">
-          <Sparkles className="w-3.5 h-3.5" />
-          Transparent SaaS &amp; API Pricing
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          Free for Shoppers. Built to Scale for Enterprises.
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-16">
+      <div className="max-w-2xl space-y-4">
+        <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+          Pricing
+        </div>
+        <h1 className="text-[36px] sm:text-[48px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413]">
+          Free for shoppers.
+          <br />
+          Priced simply for teams.
         </h1>
-        <p className="text-sm sm:text-base text-slate-600">
-          ShopShield empowers Indian consumers for free while offering automated CCPA 2023 Dark Pattern compliance infrastructure for brands, agencies, and legal teams.
+        <p className="text-[16px] text-[#57534E] leading-relaxed">
+          Consumer protection stays free with no ads. Teams can subscribe to Pro analytics or integrate the Edge API directly.
         </p>
 
-        {/* Billing Toggle */}
-        <div className="pt-2 flex items-center justify-center gap-3 text-xs font-bold">
-          <span className={!annual ? 'text-slate-900' : 'text-slate-400'}>Monthly</span>
+        <div className="pt-3 inline-flex items-center gap-1 p-1 rounded-xl bg-[#F4F3EF] border border-[#E7E5E0] text-[12px] font-medium">
           <button
             type="button"
-            onClick={() => setAnnual(!annual)}
-            className={`w-12 h-6 rounded-full p-0.5 transition-colors cursor-pointer ${
-              annual ? 'bg-[#4F46E5]' : 'bg-slate-300'
+            onClick={() => setAnnual(false)}
+            className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+              !annual ? 'bg-white text-[#141413] shadow-2xs' : 'text-[#78716C]'
             }`}
-            aria-label="Toggle annual billing"
           >
-            <div
-              className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                annual ? 'translate-x-6' : 'translate-x-0'
-              }`}
-            />
+            Monthly
           </button>
-          <span className={annual ? 'text-slate-900' : 'text-slate-400'}>
-            Annual <span className="text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 ml-1">Save 25%</span>
-          </span>
+          <button
+            type="button"
+            onClick={() => setAnnual(true)}
+            className={`px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+              annual ? 'bg-white text-[#141413] shadow-2xs' : 'text-[#78716C]'
+            }`}
+          >
+            Annual (−25%)
+          </button>
         </div>
       </div>
 
-      {/* Tiers Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {tiers.map((tier) => (
           <div
             key={tier.name}
-            className={`rounded-3xl p-7 flex flex-col justify-between border transition-all ${
+            className={`rounded-2xl p-8 flex flex-col justify-between border ${
               tier.highlight
-                ? 'bg-slate-950 text-white border-indigo-500 shadow-2xl shadow-indigo-950/20 lg:-translate-y-2'
-                : 'bg-white text-slate-900 border-slate-200 shadow-xs hover:shadow-md'
+                ? 'bg-[#141413] text-[#FAFAF8] border-[#141413]'
+                : 'bg-white text-[#141413] border-[#E7E5E0]'
             }`}
           >
-            <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                    tier.highlight
-                      ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/30'
-                      : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {tier.badge}
-                </span>
-                {tier.name.includes('Enterprise') ? (
-                  <Building2 className="w-5 h-5 text-indigo-600" />
-                ) : tier.highlight ? (
-                  <Zap className="w-5 h-5 text-emerald-400" />
-                ) : (
-                  <Shield className="w-5 h-5 text-[#4F46E5]" />
-                )}
-              </div>
-
+            <div className="space-y-6">
               <div>
-                <h2 className="text-xl font-extrabold">{tier.name}</h2>
-                <p className={`text-xs mt-1 ${tier.highlight ? 'text-slate-400' : 'text-slate-500'}`}>
+                <h2 className="text-[18px] font-semibold">{tier.name}</h2>
+                <p className={`text-[13px] mt-1.5 leading-relaxed ${tier.highlight ? 'text-[#A8A29E]' : 'text-[#57534E]'}`}>
                   {tier.tagline}
                 </p>
               </div>
 
-              <div className="flex items-baseline gap-1.5 pt-2">
-                <span className="text-4xl font-black tracking-tight">{tier.price}</span>
-                <span className={`text-xs font-semibold ${tier.highlight ? 'text-slate-400' : 'text-slate-500'}`}>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-mono text-[34px] font-semibold tracking-tight">{tier.price}</span>
+                <span className={`text-[13px] ${tier.highlight ? 'text-[#A8A29E]' : 'text-[#78716C]'}`}>
                   {tier.period}
                 </span>
               </div>
 
-              <ul className="space-y-3 pt-4 border-t border-slate-200/20 text-xs">
+              <ul className={`space-y-3 pt-6 border-t text-[13px] ${tier.highlight ? 'border-white/10' : 'border-[#E7E5E0]'}`}>
                 {tier.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className={`w-4 h-4 shrink-0 mt-0.5 ${
-                        tier.highlight ? 'text-emerald-400' : 'text-emerald-600'
-                      }`}
-                    />
-                    <span className={tier.highlight ? 'text-slate-200' : 'text-slate-700'}>{f}</span>
+                    <Check className={`w-4 h-4 shrink-0 mt-0.5 ${tier.highlight ? 'text-[#2DD4BF]' : 'text-[#115E59]'}`} />
+                    <span className={tier.highlight ? 'text-[#E7E5E0]' : 'text-[#57534E]'}>{f}</span>
                   </li>
                 ))}
               </ul>
@@ -165,51 +134,43 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={tier.ctaAction}
-              className={`mt-8 w-full py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`mt-8 h-11 w-full rounded-xl text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 tier.highlight
-                  ? 'bg-[#4F46E5] hover:bg-[#4338CA] text-white shadow-lg shadow-indigo-500/30'
-                  : 'bg-slate-900 hover:bg-slate-800 text-white'
+                  ? 'bg-[#FAFAF8] hover:bg-white text-[#141413]'
+                  : 'bg-[#141413] hover:bg-[#292524] text-[#FAFAF8]'
               }`}
             >
               <span>{tier.cta}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         ))}
       </div>
 
-      {/* Developer API Preview Box (Investor Value Prop) */}
-      <div className="bg-slate-950 rounded-3xl p-7 sm:p-10 text-white border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-5 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-            <Code2 className="w-4 h-4" />
-            <span>Live Compliance Edge API</span>
+      {/* Minimal API Snippet */}
+      <div className="border-t border-[#E7E5E0] pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-5 space-y-3">
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+            Compliance API
           </div>
-          <h3 className="text-2xl font-extrabold leading-tight">
-            Embed CCPA 2023 Audits Right Into Your Checkout Pipeline
+          <h3 className="text-[24px] font-semibold tracking-[-0.025em] text-[#141413]">
+            Audit UI copy before release.
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Prevent regulatory fines before deployment. Our low-latency Cloudflare Workers API scans product copy, checkout modals, and promo banners in real time.
+          <p className="text-[14px] text-[#57534E] leading-relaxed">
+            Send button labels, checkout notices or promotional banners to our edge endpoint to check for dark pattern violations automatically.
           </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('shield')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-slate-950 font-bold rounded-xl text-xs hover:bg-slate-100 transition-colors cursor-pointer"
-          >
-            Test Live API in Workbench <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
-        <div className="lg:col-span-7 bg-[#0B0E17] border border-slate-800 rounded-2xl p-5 font-mono text-[11px] sm:text-xs text-slate-300 overflow-x-auto leading-relaxed">
-          <div className="text-slate-500 mb-2"># Scan UI strings against 8 CCPA 2023 dark pattern classes</div>
-          <div className="text-emerald-400">
+        <div className="lg:col-span-7 bg-[#141413] text-[#E7E5E0] rounded-2xl p-6 font-mono text-[12px] overflow-x-auto leading-relaxed">
+          <div className="text-[#78716C] mb-2"># Classify UI strings on the edge</div>
+          <div className="text-[#2DD4BF]">
             curl -X POST https://shopshield.tguneev.workers.dev/api/predict \
           </div>
-          <div className="pl-4 text-slate-300">-H &quot;Content-Type: application/json&quot; \</div>
-          <div className="pl-4 text-amber-300">
-            -d &apos;&#123;&quot;texts&quot;: [&quot;Only 2 left in stock!&quot;, &quot;Add to cart&quot;], &quot;site&quot;: &quot;flipkart&quot;&#125;&apos;
+          <div className="pl-4">-H &quot;Content-Type: application/json&quot; \</div>
+          <div className="pl-4 text-[#FDE68A]">
+            -d &apos;&#123;&quot;texts&quot;: [&quot;Only 2 left in stock!&quot;], &quot;site&quot;: &quot;store&quot;&#125;&apos;
           </div>
-          <div className="mt-4 pt-4 border-t border-slate-800 text-indigo-300">
+          <div className="mt-4 pt-4 border-t border-white/10 text-[#A8A29E]">
             &#123; &quot;label&quot;: &quot;fake_urgency&quot;, &quot;confidence&quot;: 0.9, &quot;severity&quot;: &quot;high&quot; &#125;
           </div>
         </div>

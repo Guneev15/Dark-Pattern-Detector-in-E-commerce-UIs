@@ -1,17 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
-import { HeroSection } from './components/home/HeroSection';
-import { LivePriceWarSection } from './components/home/LivePriceWarSection';
-import { QuickCommerceBasketSection } from './components/home/QuickCommerceBasketSection';
-import { VerifiedCouponsHomeSection } from './components/home/VerifiedCouponsHomeSection';
-import { DealScannerSection } from './components/home/DealScannerSection';
-import { SpendLensBanner } from './components/home/SpendLensBanner';
-import { DarkPatternShieldSection } from './components/home/DarkPatternShieldSection';
-import { SupportedStoresGrid } from './components/home/SupportedStoresGrid';
-import { ProtectionPillarsSection } from './components/home/ProtectionPillarsSection';
+import { MinimalHome } from './components/home/MinimalHome';
 import { FaqSection } from './components/home/FaqSection';
-import { ExtensionPromoBanner } from './components/home/ExtensionPromoBanner';
 
 import { PriceHistoryModal } from './components/features/PriceHistoryModal';
 import { SetAlertModal } from './components/features/SetAlertModal';
@@ -117,7 +108,7 @@ export function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAFAFC] text-slate-900 flex flex-col font-sans selection:bg-[#4F46E5] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAF8] text-[#141413] flex flex-col font-sans selection:bg-[#115E59] selection:text-white">
       {/* Global Navigation Header */}
       <Header
         currentView={currentView}
@@ -130,32 +121,7 @@ export function App() {
       <main className="flex-1">
         {/* VIEW: HOME */}
         {currentView === 'home' && (
-          <>
-            <HeroSection
-              onSearch={handleSearch}
-              onNavigate={navigateTo}
-              onSelectProduct={(prod) => setSelectedProductForHistory(prod)}
-            />
-            <LivePriceWarSection
-              onSelectProduct={(prod) => setSelectedProductForHistory(prod)}
-              onNavigate={navigateTo}
-            />
-            <DealScannerSection
-              onSelectProduct={(prod) => setSelectedProductForHistory(prod)}
-              onNavigate={navigateTo}
-            />
-            <DarkPatternShieldSection onNavigate={navigateTo} />
-            <QuickCommerceBasketSection onNavigate={navigateTo} />
-            <VerifiedCouponsHomeSection
-              onNavigate={navigateTo}
-              onCopySuccess={(code) => setToast({ message: `Copied ${code} to clipboard!`, type: 'success' })}
-            />
-            <SpendLensBanner onNavigate={navigateTo} />
-            <SupportedStoresGrid />
-            <ProtectionPillarsSection />
-            <FaqSection />
-            <ExtensionPromoBanner onNavigate={navigateTo} />
-          </>
+          <MinimalHome onSearch={handleSearch} onNavigate={navigateTo} />
         )}
 
         {/* VIEW: COMPARE & PRODUCT SEARCH */}
@@ -164,14 +130,14 @@ export function App() {
             {/* Page Header */}
             <div className="border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-[#4F46E5]">
-                  Multi-Store Price Engine
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+                  Price Comparison
                 </span>
-                <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-                  {currentView === 'deals' ? 'Verified Deals & Best Offers' : 'Compare Products & Store Offers'}
+                <h1 className="text-3xl font-semibold text-[#141413] tracking-tight mt-1">
+                  {currentView === 'deals' ? 'Tracked Deals' : 'Compare Products'}
                 </h1>
-                <p className="text-sm text-slate-600 mt-1">
-                  Real-time price intelligence across Amazon, Flipkart, Croma, Reliance Digital, and Vijay Sales.
+                <p className="text-sm text-[#57534E] mt-1">
+                  Side-by-side prices across major Indian electronics and retail stores.
                 </p>
               </div>
 
@@ -181,10 +147,10 @@ export function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter by product name, brand or store..."
-                  className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"
+                  placeholder="Filter by product, brand or store..."
+                  className="w-full pl-9 pr-4 py-2.5 text-[13px] rounded-xl border border-[#E7E5E0] bg-white text-[#141413] placeholder-[#A8A29E] focus:outline-none focus:border-[#141413]"
                 />
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-[#78716C] absolute left-3 top-3" />
               </div>
             </div>
 
@@ -194,10 +160,10 @@ export function App() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-4 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#4F46E5] text-white shadow-xs'
-                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                      ? 'bg-[#141413] text-[#FAFAF8]'
+                      : 'bg-white border border-[#E7E5E0] text-[#57534E] hover:border-[#D6D3CB] hover:text-[#141413]'
                   }`}
                 >
                   {cat}
@@ -306,7 +272,7 @@ export function App() {
                         </button>
                         <button
                           onClick={() => setSelectedProductForAlert(product)}
-                          className="py-2 px-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold flex items-center justify-center gap-1 shadow-xs transition-colors cursor-pointer"
+                          className="py-2 px-2 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-xs font-medium flex items-center justify-center gap-1 transition-colors cursor-pointer"
                         >
                           <Bell className="w-3.5 h-3.5" />
                           <span>Alert</span>

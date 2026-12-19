@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ShieldCheck,
-  ShieldAlert,
-  Download,
-  CheckCircle2,
-  FolderArchive,
-  Lock,
-  Globe,
-  Cpu,
-  ArrowRight,
-  AlertCircle,
-} from 'lucide-react';
+import { Download, Check, AlertCircle, ArrowRight } from 'lucide-react';
 
 interface StaticPageProps {
   onNavigate?: (view: string) => void;
@@ -18,258 +7,135 @@ interface StaticPageProps {
 
 export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[#4F46E5]">
-          Transparent Consumer Protection
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          About ShopShield AI
+    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
+      <div className="space-y-4 border-b border-[#E7E5E0] pb-10">
+        <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+          About
+        </div>
+        <h1 className="text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413]">
+          Built for calmer, more honest online shopping.
         </h1>
-        <p className="text-base text-slate-600 max-w-2xl mx-auto">
-          An independent consumer technology SaaS platform engineered to bring complete price transparency and CCPA 2023 deceptive design protection to Indian e-commerce.
+        <p className="text-[16px] text-[#57534E] leading-relaxed max-w-2xl">
+          ShopShield is an independent consumer technology project focused on exposing manipulative e-commerce interfaces and replacing guesswork with real price observations.
         </p>
       </div>
 
-      {/* Honest Technical Highlights */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <div className="text-2xl font-black text-indigo-600">8 Classes</div>
-          <div className="text-xs font-semibold text-slate-500 mt-1">CCPA 2023 Dark Patterns</div>
-        </div>
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <div className="text-2xl font-black text-emerald-600">Cloudflare Edge</div>
-          <div className="text-xs font-semibold text-slate-500 mt-1">Global Workers + D1 API</div>
-        </div>
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <div className="text-2xl font-black text-slate-900">Manifest V3</div>
-          <div className="text-xs font-semibold text-slate-500 mt-1">Chrome Web Store Ready</div>
-        </div>
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 text-center shadow-xs">
-          <div className="text-2xl font-black text-emerald-600">Privacy-First</div>
-          <div className="text-xs font-semibold text-slate-500 mt-1">Zero Browsing Data Sold</div>
-        </div>
-      </div>
-
-      {/* Mission & Story */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start pt-4">
-        <div className="space-y-4 text-slate-600 leading-relaxed text-sm">
-          <h2 className="text-2xl font-extrabold text-slate-900">
-            From Deceptive Design Research to Everyday Shopping Protection
-          </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-[15px] leading-relaxed text-[#57534E]">
+        <div className="space-y-4">
+          <h2 className="text-[18px] font-semibold text-[#141413]">Why we built this</h2>
           <p>
-            ShopShield began as a machine learning initiative pairing a fine-tuned DistilBERT classifier with an 8-class rule engine to audit manipulative UI copy across Indian marketplaces. When retailers accelerated looping countdown timers, pre-selected warranty add-ons, and pre-festival price hikes, we built a real-time browser shield.
+            Modern retail checkouts routinely use looping timers, pre-selected add-ons and surprise handling fees to rush buyers. Under India CCPA 2023 guidelines, these practices are recognized as deceptive dark patterns.
           </p>
           <p>
-            Today ShopShield runs on Cloudflare&apos;s global edge network, serving instant detections to our Manifest V3 browser extension and offering Enterprise Compliance APIs for D2C brands and consumer-protection teams.
+            ShopShield started as a machine learning research tool combining DistilBERT classification with a rule engine. Today it runs as a lightweight Manifest V3 extension backed by Cloudflare Workers and D1.
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            {onNavigate && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('pricing')}
-                  className="px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                >
-                  View SaaS Plans
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('privacy')}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                >
-                  Read Privacy Policy
-                </button>
-              </>
-            )}
-          </div>
         </div>
 
-        <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
-          <h3 className="text-base font-bold text-slate-900">
-            The 4 Pillars of ShopShield
-          </h3>
-          <ul className="space-y-3 text-xs text-slate-700">
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Real-Time Dark Pattern Buster:</strong> Instant edge &amp; on-device alerts against artificial scarcity, drip pricing, and confirmshaming.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>365-Day Price History Context:</strong> Historical price tracking to distinguish genuine discounts from pre-sale markups.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Unbiased Store Comparison:</strong> Cross-platform price discovery across Amazon, Flipkart, Croma, Reliance Digital, and Meesho.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <span><strong>Enterprise Compliance API:</strong> Automated CCPA 2023 UI linting for e-commerce teams and legal auditors.</span>
-            </li>
+        <div className="space-y-4">
+          <h2 className="text-[18px] font-semibold text-[#141413]">What we do not do</h2>
+          <ul className="space-y-3 text-[14px]">
+            <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#115E59] shrink-0 mt-0.5" /> No sponsored rankings or paid store placements</li>
+            <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#115E59] shrink-0 mt-0.5" /> No invented past price curves</li>
+            <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#115E59] shrink-0 mt-0.5" /> No ads injected into shopping pages</li>
+            <li className="flex items-start gap-2.5"><Check className="w-4 h-4 text-[#115E59] shrink-0 mt-0.5" /> No selling or sharing of browsing history</li>
           </ul>
         </div>
       </div>
 
-      {/* Architecture Strip */}
-      <div className="bg-slate-950 rounded-3xl p-7 text-white grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="space-y-2">
-          <Cpu className="w-5 h-5 text-indigo-400" />
-          <h4 className="font-bold text-sm">Hybrid NLP + Rule Engine</h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            DistilBERT sequence classification combined with high-precision regex rules for sub-50ms edge inference and zero-downtime offline fallback.
-          </p>
+      <div className="pt-8 border-t border-[#E7E5E0] grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">Model</div>
+          <div className="text-[14px] font-semibold text-[#141413] mt-1">DistilBERT + CCPA Rules</div>
         </div>
-        <div className="space-y-2">
-          <Globe className="w-5 h-5 text-emerald-400" />
-          <h4 className="font-bold text-sm">Cloudflare Workers + D1</h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Deployed globally in APAC-primary serverless infrastructure with structured observability, traces, and strict CORS &amp; security headers.
-          </p>
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">Infrastructure</div>
+          <div className="text-[14px] font-semibold text-[#141413] mt-1">Cloudflare Workers + D1</div>
         </div>
-        <div className="space-y-2">
-          <Lock className="w-5 h-5 text-sky-400" />
-          <h4 className="font-bold text-sm">DPDP &amp; CWS Compliant</h4>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Least-privilege Manifest V3 permissions, XSS-safe rendering, transparent privacy policy, and zero third-party ad tracking.
-          </p>
+        <div>
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[#78716C]">Extension</div>
+          <div className="text-[14px] font-semibold text-[#141413] mt-1">Manifest V3 (v3.1.0)</div>
         </div>
       </div>
+
+      {onNavigate && (
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => onNavigate('download')}
+            className="h-11 px-5 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[13px] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>Get Extension</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('privacy')}
+            className="h-11 px-5 rounded-xl bg-white hover:bg-[#F4F3EF] border border-[#E7E5E0] text-[#141413] text-[13px] font-medium transition-colors cursor-pointer"
+          >
+            Privacy Policy
+          </button>
+        </div>
+      )}
     </div>
   );
 };
 
 export const DownloadPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-in fade-in duration-300">
-      {/* Header */}
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[#4F46E5]">
-          Works on Chrome, Edge &amp; Brave
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-          Install the Free ShopShield Extension
+    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
+      <div className="space-y-4">
+        <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+          Chrome Extension · v3.1.0
+        </div>
+        <h1 className="text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413]">
+          Install ShopShield for Chrome, Edge and Brave.
         </h1>
-        <p className="text-base text-slate-600 max-w-xl mx-auto">
-          Get live Dark Pattern Shield alerts, price history insights, store comparisons, and verified coupons across Amazon, Flipkart, Myntra, Meesho &amp; Croma.
+        <p className="text-[16px] text-[#57534E] leading-relaxed max-w-2xl">
+          Lightweight Manifest V3 extension that flags deceptive UI copy and tracks real product prices directly in your browser.
         </p>
-      </div>
 
-      {/* Main Download Card */}
-      <div className="bg-gradient-to-br from-white to-indigo-50/40 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-md relative overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 text-[#4F46E5] border border-indigo-100">
-                Version 3.0.0 (Manifest V3)
-              </span>
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                Chrome Web Store Package Ready
-              </span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
-              Protect your wallet from fake countdowns and hidden checkout fees
-            </h2>
-
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Connected directly to our global Cloudflare Edge API (<code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">shopshield.tguneev.workers.dev</code>) with a built-in offline 8-class rule engine fallback. Free forever. Zero browsing history sold.
-            </p>
-
-            <div className="pt-2 flex flex-wrap gap-3">
-              <a
-                href="/downloads/shopshield-extension-v3.0.0.zip"
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white font-bold rounded-xl shadow-sm transition-colors text-sm cursor-pointer"
-              >
-                <FolderArchive className="w-4 h-4" />
-                <span>Download Extension Package (.zip)</span>
-              </a>
-              <a
-                href="#install-steps"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold rounded-xl transition-colors text-sm cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Install Guide</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Web Store Verification Checklist
-            </h3>
-            <ul className="space-y-2 text-xs text-slate-700">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Manifest V3 compliant</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>16px, 48px &amp; 128px PNG icons</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Live HTTPS Edge API endpoint</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Public Privacy Policy URL</span>
-              </li>
-            </ul>
-            {onNavigate && (
-              <button
-                type="button"
-                onClick={() => onNavigate('privacy')}
-                className="w-full pt-2 border-t border-slate-100 text-xs font-bold text-[#4F46E5] hover:underline flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <span>View Privacy Policy</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+        <div className="pt-4 flex flex-wrap gap-3">
+          <a
+            href="/downloads/shopshield-extension-v3.0.0.zip"
+            download
+            className="h-12 px-6 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[14px] font-medium inline-flex items-center gap-2 transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download ZIP (v3.1.0)</span>
+          </a>
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="h-12 px-6 rounded-xl bg-white hover:bg-[#F4F3EF] border border-[#E7E5E0] text-[#141413] text-[14px] font-medium transition-colors cursor-pointer"
+            >
+              Read Privacy Policy
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Install Steps */}
-      <div id="install-steps" className="space-y-6 pt-4">
-        <h3 className="text-xl font-bold text-slate-900 text-center">
-          How to Install in Chrome, Edge, or Brave
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center font-black text-sm border border-indigo-100">
-              1
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Download &amp; Unzip</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Click <strong>Download Extension Package (.zip)</strong> above and extract the folder to a permanent location on your computer.
-            </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center font-black text-sm border border-indigo-100">
-              2
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Open Extension Manager</h4>
-            <p className="text-xs text-slate-600 leading-relaxed font-mono bg-slate-50 p-2 rounded-lg border border-slate-200">
-              chrome://extensions
-            </p>
-            <p className="text-xs text-slate-500">
-              Toggle <strong>Developer mode</strong> on, click <strong>Load unpacked</strong>, and select the extracted folder containing <code className="bg-slate-100 px-1 rounded">manifest.json</code>.
-            </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center font-black text-sm border border-indigo-100">
-              3
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Browse &amp; Stay Protected</h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Visit Amazon, Flipkart, Myntra, Meesho, or Croma. ShopShield automatically highlights deceptive traps and displays your protection summary!
-            </p>
-          </div>
+      <div className="border-t border-[#E7E5E0] pt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="space-y-2.5">
+          <div className="font-mono text-[12px] text-[#115E59]">01</div>
+          <h3 className="text-[16px] font-semibold text-[#141413]">Download and extract</h3>
+          <p className="text-[13px] text-[#57534E] leading-relaxed">
+            Save the ZIP package above and unzip it to a folder on your computer.
+          </p>
+        </div>
+        <div className="space-y-2.5">
+          <div className="font-mono text-[12px] text-[#115E59]">02</div>
+          <h3 className="text-[16px] font-semibold text-[#141413]">Load in browser</h3>
+          <p className="text-[13px] text-[#57534E] leading-relaxed">
+            Open <code className="font-mono text-[12px] bg-[#F4F3EF] px-1.5 py-0.5 rounded">chrome://extensions</code>, enable Developer mode, click Load unpacked and pick the extracted folder.
+          </p>
+        </div>
+        <div className="space-y-2.5">
+          <div className="font-mono text-[12px] text-[#115E59]">03</div>
+          <h3 className="text-[16px] font-semibold text-[#141413]">Browse normally</h3>
+          <p className="text-[13px] text-[#57534E] leading-relaxed">
+            Open any supported shopping page. ShopShield scans UI text automatically and logs live price snapshots.
+          </p>
         </div>
       </div>
     </div>
@@ -299,38 +165,41 @@ export const ContactPage: React.FC = () => {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setErrorMsg(data.error || 'Could not submit report. Please verify your inputs.');
+        setErrorMsg(data.error || 'Please check your inputs and try again.');
         setSubmitting(false);
         return;
       }
       setSubmitted(true);
     } catch {
-      setErrorMsg('Network error while submitting. Please try again shortly.');
+      setErrorMsg('Network error. Please try again shortly.');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-in fade-in duration-300">
-      <div className="text-center space-y-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[#4F46E5]">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          Support, Reports &amp; Enterprise API
-        </span>
-        <h1 className="text-3xl font-extrabold text-slate-900">Contact &amp; Feedback</h1>
-        <p className="text-sm text-slate-600">
-          Report a deceptive e-commerce UI, inquire about Pro or Enterprise CCPA Compliance API plans, or request data deletion.
+    <div className="max-w-2xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-10">
+      <div className="space-y-3">
+        <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+          Contact
+        </div>
+        <h1 className="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] text-[#141413]">
+          Support and pattern reports.
+        </h1>
+        <p className="text-[15px] text-[#57534E]">
+          Report a deceptive shopping interface, ask about API access or request deletion of submitted data.
         </p>
       </div>
 
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs">
+      <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8">
         {submitted ? (
-          <div className="text-center py-8 space-y-3">
-            <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-900">Report Saved Successfully!</h3>
-            <p className="text-xs text-slate-600 max-w-sm mx-auto">
-              Thank you for contributing to honest e-commerce in India. Your submission has been stored securely in our review queue.
+          <div className="py-10 text-center space-y-3">
+            <div className="w-10 h-10 rounded-full bg-[#F0FDFA] text-[#115E59] flex items-center justify-center mx-auto">
+              <Check className="w-5 h-5" />
+            </div>
+            <h3 className="text-[18px] font-semibold text-[#141413]">Message received</h3>
+            <p className="text-[13px] text-[#57534E] max-w-sm mx-auto">
+              Saved securely in our review queue. Thank you for helping keep Indian e-commerce transparent.
             </p>
             <button
               type="button"
@@ -341,79 +210,79 @@ export const ContactPage: React.FC = () => {
                 setUrl('');
                 setMessage('');
               }}
-              className="mt-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
+              className="mt-2 px-4 py-2 rounded-lg border border-[#E7E5E0] text-[12px] font-medium text-[#141413] hover:bg-[#F4F3EF] cursor-pointer"
             >
-              Submit Another Message
+              Send another
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          <form onSubmit={handleSubmit} className="space-y-4 text-[13px]">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Your Name</label>
+                <label className="block font-medium text-[#141413] mb-1.5">Name</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Full name"
-                  className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#4F46E5] text-slate-900"
+                  placeholder="Your name"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#141413] focus:outline-none text-[#141413]"
                 />
               </div>
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Email Address</label>
+                <label className="block font-medium text-[#141413] mb-1.5">Email</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#4F46E5] text-slate-900"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#141413] focus:outline-none text-[#141413]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Topic</label>
+                <label className="block font-medium text-[#141413] mb-1.5">Topic</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#4F46E5] text-slate-900"
+                  className="w-full h-10 px-3 rounded-lg bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#141413] focus:outline-none text-[#141413]"
                 >
-                  <option value="dark_pattern_report">Report a Dark Pattern</option>
-                  <option value="enterprise_api">Enterprise &amp; Compliance API</option>
-                  <option value="pro_waitlist">ShopShield Pro Inquiry</option>
-                  <option value="privacy_request">Privacy / Data Deletion Request</option>
-                  <option value="support">Technical Support</option>
+                  <option value="dark_pattern_report">Report a dark pattern</option>
+                  <option value="enterprise_api">Compliance API</option>
+                  <option value="pro_waitlist">Pro access</option>
+                  <option value="privacy_request">Privacy or deletion request</option>
+                  <option value="support">Technical support</option>
                 </select>
               </div>
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Affected URL (optional)</label>
+                <label className="block font-medium text-[#141413] mb-1.5">Page URL (optional)</label>
                 <input
                   type="url"
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://www.flipkart.com/..."
-                  className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#4F46E5] text-slate-900"
+                  placeholder="https://..."
+                  className="w-full h-10 px-3 rounded-lg bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#141413] focus:outline-none text-[#141413]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Message / Description</label>
+              <label className="block font-medium text-[#141413] mb-1.5">Message</label>
               <textarea
                 rows={4}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Describe the dark pattern you encountered, or share details about your team's API requirements..."
-                className="w-full p-3 rounded-lg bg-slate-50 border border-slate-200 focus:outline-none focus:border-[#4F46E5] text-slate-900"
+                placeholder="Describe what you saw or how we can help..."
+                className="w-full p-3 rounded-lg bg-[#FAFAF8] border border-[#E7E5E0] focus:border-[#141413] focus:outline-none text-[#141413] resize-none"
               />
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 flex items-center gap-2 font-semibold">
+              <div className="p-3 rounded-lg bg-[#FEF3F2] border border-[#FECACA] text-[#B42318] flex items-center gap-2 text-[12px]">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -422,9 +291,9 @@ export const ContactPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white font-bold rounded-lg transition-colors cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#141413] hover:bg-[#292524] disabled:opacity-60 text-[#FAFAF8] font-medium transition-colors cursor-pointer"
             >
-              {submitting ? 'Submitting...' : 'Submit Message'}
+              {submitting ? 'Sending...' : 'Send message'}
             </button>
           </form>
         )}
