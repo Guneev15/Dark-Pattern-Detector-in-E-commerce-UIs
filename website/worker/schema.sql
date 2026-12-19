@@ -55,3 +55,16 @@ CREATE TABLE IF NOT EXISTS price_history (
 );
 
 CREATE INDEX IF NOT EXISTS idx_price_history_key ON price_history(product_key, recorded_at);
+
+CREATE TABLE IF NOT EXISTS phishing_checks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hostname TEXT NOT NULL,
+  verdict TEXT NOT NULL,
+  risk_score INTEGER NOT NULL,
+  matched_brand TEXT DEFAULT '',
+  reasons TEXT DEFAULT '[]',
+  page_url TEXT DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_phishing_host ON phishing_checks(hostname);

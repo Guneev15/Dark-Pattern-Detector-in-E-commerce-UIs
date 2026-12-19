@@ -11,25 +11,45 @@ const SUPPORTED_HOSTS = [
   'nykaa.com'
 ];
 
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (msg.action === 'siteAuthenticityResult' && msg.result) {
+    const tabId = sender.tab?.id;
+    const { verdict, hostname } = msg.result;
+
+    if (hostname && chrome.storage?.local) {
+      chrome.storage.local.set({ [`auth:${hostname}`]: msg.result });
+    }
+
+    if (tabId !== undefined) {
+      if (verdict === 'phishing_risk') {
+        chrome.action.setBadgeText({ text: '!', tabId });
+        chrome.action.setBadgeBackgroundColor({ color: '#dc2626', tabId });
+      } else if (verdict === 'suspicious') {
+        chrome.action.setBadgeText({ text: '?', tabId });
+        chrome.action.setBadgeBackgroundColor({ color: '#d97706', tabId });
+      } else if (verdict === 'verified') {
+        chrome.action.setBadgeText({ text: '✓', tabId });
+        chrome.action.setBadgeBackgroundColor({ color: '#115e59', tabId });
+      }
+    }
+  }
+});
+
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
 
   if (changes.flagged) {
     const flagged = changes.flagged.newValue || [];
     const count = flagged.length;
-
-    chrome.action.setBadgeText({
-      text: count > 0 ? String(count) : ''
-    });
-
-    chrome.action.setBadgeBackgroundColor({
-      color: count > 0 ? '#ef4444' : '#10b981'
-    });
+    if (count > 0) {
+      chrome.action.setBadgeText({ text: String(count) });
+      chrome.action.setBadgeBackgroundColor({ color: '#ef4444' });
+    }
   }
 });
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'complete' && tab.url) {
+  if (changeInfo.status === 'loading' && tab.url) {
     const isTarget = SUPPORTED_HOSTS.some(site => tab.url.includes(site));
     if (!isTarget) {
       chrome.action.setBadgeText({ text: '', tabId });

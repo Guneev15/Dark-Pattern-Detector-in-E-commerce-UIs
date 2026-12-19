@@ -636,11 +636,112 @@ document.getElementById('btn-toggle').addEventListener('click', () => {
   });
 });
 
+// ── Site Authenticity Card Renderer ───────────────────────
+function renderAuthenticity(auth) {
+  const card = document.getElementById('auth-card');
+  const title = document.getElementById('auth-title');
+  const score = document.getElementById('auth-score');
+  const desc = document.getElementById('auth-desc');
+  const reasonsEl = document.getElementById('auth-reasons');
+  const link = document.getElementById('auth-official-link');
+  if (!card || !auth) return;
+
+  card.style.display = 'block';
+  reasonsEl.innerHTML = '';
+  link.style.display = 'none';
+
+  if (auth.verdict === 'verified') {
+    card.style.background = 'rgba(17, 94, 89, 0.22)';
+    card.style.borderColor = 'rgba(45, 212, 191, 0.35)';
+    title.style.color = '#5eead4';
+    title.textContent = `✓ Verified Official Store (${auth.matchedBrand || auth.hostname})`;
+    score.textContent = 'HTTPS';
+    score.style.background = 'rgba(45, 212, 191, 0.16)';
+    score.style.color = '#99f6e4';
+    desc.textContent = auth.recommendation || `Confirmed authentic domain: ${auth.hostname}`;
+  } else if (auth.verdict === 'phishing_risk') {
+    card.style.background = 'rgba(153, 27, 27, 0.35)';
+    card.style.borderColor = 'rgba(239, 68, 68, 0.55)';
+    title.style.color = '#fca5a5';
+    title.textContent = '🚨 Possible Clone / Phishing Site';
+    score.textContent = `Risk ${auth.riskScore}/100`;
+    score.style.background = 'rgba(239, 68, 68, 0.28)';
+    score.style.color = '#fee2e2';
+    desc.textContent = auth.recommendation || 'Do not enter passwords, cards or UPI details.';
+    (auth.reasons || []).slice(0, 3).forEach(r => {
+      const li = document.createElement('div');
+      li.textContent = `• ${r}`;
+      reasonsEl.appendChild(li);
+    });
+    if (auth.officialDomain) {
+      link.href = auth.officialDomain;
+      link.textContent = `Open Official ${auth.matchedBrand || 'Store'} →`;
+      link.style.display = 'block';
+    }
+  } else if (auth.verdict === 'suspicious') {
+    card.style.background = 'rgba(146, 64, 14, 0.28)';
+    card.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+    title.style.color = '#fcd34d';
+    title.textContent = '⚠️ Suspicious Website — Verify URL';
+    score.textContent = `Risk ${auth.riskScore}/100`;
+    score.style.background = 'rgba(245, 158, 11, 0.22)';
+    score.style.color = '#fef3c7';
+    desc.textContent = auth.recommendation || 'Double-check the web address before ordering.';
+    (auth.reasons || []).slice(0, 2).forEach(r => {
+      const li = document.createElement('div');
+      li.textContent = `• ${r}`;
+      reasonsEl.appendChild(li);
+    });
+    if (auth.officialDomain) {
+      link.href = auth.officialDomain;
+      link.textContent = `Verify on Official ${auth.matchedBrand || 'Store'} →`;
+      link.style.display = 'block';
+    }
+  } else {
+    card.style.background = 'rgba(255, 255, 255, 0.04)';
+    card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+    title.style.color = '#cbd5e1';
+    title.textContent = 'ℹ️ Unverified Store';
+    score.textContent = auth.protocol === 'https:' ? 'HTTPS' : 'HTTP';
+    score.style.background = 'rgba(255, 255, 255, 0.08)';
+    score.style.color = '#cbd5e1';
+    desc.textContent = auth.recommendation || `Domain "${auth.hostname}" is not on the verified list.`;
+  }
+}
+
+function checkActiveTabAuthenticity(tab) {
+  if (!tab || !tab.url || !/^https?:/i.test(tab.url)) return;
+  let host = '';
+  try { host = new URL(tab.url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return; }
+
+  // Show cached result immediately if available
+  chrome.storage.local.get([`auth:${host}`], (res) => {
+    if (res[`auth:${host}`]) renderAuthenticity(res[`auth:${host}`]);
+  });
+
+  // Confirm live via Edge API so even newly opened / non-refreshed tabs are verified
+  fetch(`${API_BASE}/api/check-site`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: tab.url, title: tab.title || '' })
+  })
+    .then(r => (r.ok ? r.json() : null))
+    .then(data => {
+      if (data && data.verdict) {
+        renderAuthenticity(data);
+        chrome.storage.local.set({ [`auth:${host}`]: data });
+      }
+    })
+    .catch(() => {});
+}
+
 // ── Initial Load ────────────────────────────────────────────
 chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   const tab = tabs[0];
   const tabUrl = tab?.url || '';
   const site = getSiteFromUrl(tabUrl);
+
+  checkActiveTabAuthenticity(tab);
 
   const badge = document.getElementById('site-badge');
   badge.textContent = site;

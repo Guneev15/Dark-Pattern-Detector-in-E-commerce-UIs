@@ -1,4 +1,5 @@
 import { classifyText, getSeverity } from './rules';
+import { checkSiteAuthenticity } from './authenticity';
 
 export interface Env {
   DB?: D1Database;
@@ -463,6 +464,57 @@ export default {
             trackingSince: history[0].recorded_at,
           },
         });
+      }
+
+      // ── POST /api/check-site (Phishing & Clone Verification) ──
+      if (pathname === '/api/check-site' && request.method === 'POST') {
+        const body = (await request.json().catch(() => null)) as {
+          url?: unknown;
+          title?: unknown;
+          bodySample?: unknown;
+        } | null;
+
+        const targetUrl = sanitizeString(body?.url, 500);
+        if (!targetUrl) {
+          return jsonResponse({ error: 'Provide a valid "url" string.' }, 400);
+        }
+
+        const title = sanitizeString(body?.title, 260);
+        const bodySample = sanitizeString(body?.bodySample, 800);
+        const result = checkSiteAuthenticity({ url: targetUrl, title, bodySample });
+
+        if (env.DB && (result.verdict === 'suspicious' || result.verdict === 'phishing_risk')) {
+          const db = env.DB;
+          ctx.waitUntil(
+            (async () => {
+              try {
+                await db
+                  .prepare(
+                    'INSERT INTO phishing_checks (hostname, verdict, risk_score, matched_brand, reasons, page_url) VALUES (?, ?, ?, ?, ?, ?)'
+                  )
+                  .bind(
+                    result.hostname,
+                    result.verdict,
+                    result.riskScore,
+                    result.matchedBrand || '',
+                    JSON.stringify(result.reasons),
+                    targetUrl
+                  )
+                  .run();
+              } catch (err) {
+                logEvent('error', 'd1_insert_phishing_failed', { error: String(err) });
+              }
+            })()
+          );
+        }
+
+        logEvent('info', 'site_authenticity_checked', {
+          hostname: result.hostname,
+          verdict: result.verdict,
+          riskScore: result.riskScore,
+        });
+
+        return jsonResponse(result);
       }
 
       // ── POST /api/newsletter ─────────────────────────────────

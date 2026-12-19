@@ -33,6 +33,9 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
           <h2 className="text-lg font-bold text-slate-900">2. Data the Chrome Extension Processes</h2>
           <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
             <li>
+              <strong>Local-First Anti-Phishing Verification:</strong> To protect shoppers from fake clone websites, the extension inspects the current tab&apos;s hostname, protocol (HTTP/HTTPS) and page title <em>locally inside your browser</em>. No normal browsing history is sent to our servers. Only when a domain raises phishing or clone-risk signals (or when you explicitly open the popup) is the URL checked against <code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">https://shopshield.tguneev.workers.dev/api/check-site</code>.
+            </li>
+            <li>
               <strong>Short UI Copy Snippets:</strong> On supported shopping sites (Amazon India, Flipkart, Myntra, Meesho, Croma, Tata Cliq, Ajio, and Nykaa), the extension extracts short visible UI text strings (5–120 characters, such as &ldquo;Only 2 left in stock!&rdquo; or &ldquo;Convenience fee added&rdquo;) and sends them to our Cloudflare Edge classification API (<code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">https://shopshield.tguneev.workers.dev/api/predict</code>) solely to identify dark patterns.
             </li>
             <li>

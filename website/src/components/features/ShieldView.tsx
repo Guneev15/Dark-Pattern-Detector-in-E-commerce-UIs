@@ -85,6 +85,38 @@ export const ShieldView: React.FC<{ onInstallExtension?: () => void }> = ({ onIn
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [apiStatus, setApiStatus] = useState<'live' | 'local' | 'checking'>('checking');
   const [totalAudited, setTotalAudited] = useState<number>(2098);
+  const [siteUrl, setSiteUrl] = useState('');
+  const [checkingSite, setCheckingSite] = useState(false);
+  const [siteResult, setSiteResult] = useState<{
+    hostname: string;
+    verdict: 'verified' | 'unknown' | 'suspicious' | 'phishing_risk';
+    riskScore: number;
+    matchedBrand: string | null;
+    officialDomain: string | null;
+    reasons: string[];
+    recommendation: string;
+  } | null>(null);
+
+  const handleCheckSite = async (overrideUrl?: string) => {
+    const target = (overrideUrl ?? siteUrl).trim();
+    if (!target) return;
+    setCheckingSite(true);
+    try {
+      const res = await fetch('/api/check-site', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: target }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSiteResult(data);
+      }
+    } catch {
+      setSiteResult(null);
+    } finally {
+      setCheckingSite(false);
+    }
+  };
 
   useEffect(() => {
     fetch('/api/stats')
@@ -285,6 +317,132 @@ export const ShieldView: React.FC<{ onInstallExtension?: () => void }> = ({ onIn
                 <span>Protect automatically with Chrome extension</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Clone / Phishing Website Authenticity Checker */}
+      <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-5">
+        <div className="space-y-1.5">
+          <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
+            Anti-Phishing Shield
+          </div>
+          <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-[#141413]">
+            Verify if a shopping website is authentic.
+          </h2>
+          <p className="text-[14px] text-[#57534E]">
+            Check any store link for typosquatting, lookalike characters, subdomain spoofing, risky domain extensions and fake clone signals.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {[
+            { label: 'Official Flipkart', url: 'https://www.flipkart.com' },
+            { label: 'Fake Clone', url: 'https://fl1pkart-mega-sale.xyz' },
+            { label: 'Subdomain Spoof', url: 'http://amazon.in.secure-deals.top' },
+          ].map((sample) => (
+            <button
+              key={sample.label}
+              type="button"
+              onClick={() => {
+                setSiteUrl(sample.url);
+                handleCheckSite(sample.url);
+              }}
+              className="px-3 py-1.5 rounded-lg text-[12px] bg-[#FAFAF8] hover:bg-[#F4F3EF] border border-[#E7E5E0] text-[#57534E] hover:text-[#141413] transition-colors cursor-pointer"
+            >
+              {sample.label}
+            </button>
+          ))}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleCheckSite();
+          }}
+          className="flex flex-col sm:flex-row gap-3"
+        >
+          <input
+            type="text"
+            value={siteUrl}
+            onChange={(e) => setSiteUrl(e.target.value)}
+            placeholder="Enter store URL (e.g. https://flipkart-sale99.xyz)"
+            className="flex-1 h-11 px-4 rounded-xl border border-[#E7E5E0] focus:border-[#141413] bg-[#FAFAF8] text-[14px] text-[#141413] placeholder:text-[#A8A29E] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={checkingSite || !siteUrl.trim()}
+            className="h-11 px-6 rounded-xl bg-[#115E59] hover:bg-[#0F4C47] disabled:opacity-50 text-white text-[13px] font-medium transition-colors cursor-pointer shrink-0"
+          >
+            {checkingSite ? 'Checking...' : 'Verify website'}
+          </button>
+        </form>
+
+        {siteResult && (
+          <div
+            className={`p-5 rounded-xl border ${
+              siteResult.verdict === 'verified'
+                ? 'bg-[#F0FDFA] border-[#CCFBF1]'
+                : siteResult.verdict === 'phishing_risk'
+                ? 'bg-[#FEF3F2] border-[#FECACA]'
+                : siteResult.verdict === 'suspicious'
+                ? 'bg-[#FFFBEB] border-[#FDE68A]'
+                : 'bg-[#FAFAF8] border-[#E7E5E0]'
+            }`}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-black/5">
+              <div className="flex items-center gap-2">
+                {siteResult.verdict === 'verified' ? (
+                  <ShieldCheck className="w-4 h-4 text-[#115E59]" />
+                ) : (
+                  <AlertTriangle
+                    className={`w-4 h-4 ${
+                      siteResult.verdict === 'phishing_risk' ? 'text-[#B42318]' : 'text-[#B45309]'
+                    }`}
+                  />
+                )}
+                <span
+                  className={`text-[14px] font-semibold ${
+                    siteResult.verdict === 'verified'
+                      ? 'text-[#115E59]'
+                      : siteResult.verdict === 'phishing_risk'
+                      ? 'text-[#B42318]'
+                      : siteResult.verdict === 'suspicious'
+                      ? 'text-[#92400E]'
+                      : 'text-[#141413]'
+                  }`}
+                >
+                  {siteResult.verdict === 'verified'
+                    ? `Verified Official Store — ${siteResult.matchedBrand}`
+                    : siteResult.verdict === 'phishing_risk'
+                    ? 'Possible Clone / Phishing Website'
+                    : siteResult.verdict === 'suspicious'
+                    ? 'Suspicious Website — Verify Before Paying'
+                    : 'Unverified Store'}
+                </span>
+              </div>
+              <span className="font-mono text-[12px] text-[#57534E]">
+                Risk score {siteResult.riskScore}/100
+              </span>
+            </div>
+
+            <ul className="mt-3 space-y-1 text-[13px] text-[#57534E]">
+              {siteResult.reasons.map((r) => (
+                <li key={r}>• {r}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[12px] font-medium text-[#141413]">{siteResult.recommendation}</p>
+            {siteResult.officialDomain && siteResult.verdict !== 'verified' && (
+              <a
+                href={siteResult.officialDomain}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#115E59] hover:underline"
+              >
+                <span>Open official {siteResult.matchedBrand} site</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             )}
           </div>
         )}

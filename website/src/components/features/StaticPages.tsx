@@ -85,7 +85,7 @@ export const DownloadPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
       <div className="space-y-4">
         <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
-          Chrome Extension · v3.1.0
+          Chrome Extension · v3.2.0
         </div>
         <h1 className="text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413]">
           Install ShopShield for Chrome, Edge and Brave.
@@ -101,7 +101,7 @@ export const DownloadPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
             className="h-12 px-6 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[14px] font-medium inline-flex items-center gap-2 transition-colors"
           >
             <Download className="w-4 h-4" />
-            <span>Download ZIP (v3.1.0)</span>
+            <span>Download ZIP (v3.2.0)</span>
           </a>
           {onNavigate && (
             <button
