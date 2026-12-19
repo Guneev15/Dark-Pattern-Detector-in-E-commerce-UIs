@@ -8,7 +8,11 @@ export default defineConfig({
     compatibilityFlags: ["nodejs_compat"],
     assets: {
       notFoundHandling: "single-page-application",
-      runWorkerFirst: ["/api/*"],
+      runWorkerFirst: [
+        "/api/*",
+        "/googlea85382d71e7322b6.html",
+        "/privacy/googlea85382d71e7322b6.html",
+      ],
     },
     env: {
       DB: bindings.d1({

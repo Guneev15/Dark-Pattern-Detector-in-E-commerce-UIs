@@ -78,6 +78,20 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    if (
+      (pathname === '/googlea85382d71e7322b6.html' ||
+        pathname === '/privacy/googlea85382d71e7322b6.html') &&
+      (request.method === 'GET' || request.method === 'HEAD')
+    ) {
+      return new Response('google-site-verification: googlea85382d71e7322b6.html', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+        },
+      });
+    }
+
     if (request.method === 'OPTIONS' && pathname.startsWith('/api/')) {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
