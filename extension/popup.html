@@ -3,30 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopShield AI — Dark Pattern Shield & Price Tracker</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>ShopShield</title>
   <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --subtle: #F4F3EF;
+      --border: #E7E5E0;
+      --border-strong: #D6D3CB;
+      --ink: #141413;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --accent: #115E59;
+      --accent-soft: #F0FDFA;
+      --accent-border: #CCFBF1;
+      --danger: #B42318;
+      --danger-soft: #FEF3F2;
+      --danger-border: #FECACA;
+      --warn: #92400E;
+      --warn-soft: #FFFBEB;
+      --warn-border: #FDE68A;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      width: 410px;
-      max-height: 590px;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #0b0e17;
-      color: #e2e8f0;
+      width: 396px;
+      max-height: 580px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       overflow-y: auto;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     body::-webkit-scrollbar { width: 5px; }
     body::-webkit-scrollbar-track { background: transparent; }
-    body::-webkit-scrollbar-thumb { background: #252b42; border-radius: 4px; }
+    body::-webkit-scrollbar-thumb { background: #D6D3CB; border-radius: 999px; }
 
     /* ── Header ─────────────────── */
     #header {
-      padding: 14px 16px 10px;
-      background: linear-gradient(135deg, #181b34 0%, #101222 100%);
-      border-bottom: 1px solid rgba(88, 85, 229, 0.25);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -36,161 +56,231 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .header-brand {
       display: flex;
       align-items: center;
       gap: 9px;
+      min-width: 0;
     }
 
     .brand-logo {
-      width: 30px;
-      height: 30px;
-      background: linear-gradient(135deg, #5855E5, #3b82f6);
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      background: var(--ink);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(88, 85, 229, 0.35);
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
 
     .brand-text .tagline {
-      font-size: 10px;
-      color: #a5b4fc;
-      font-weight: 500;
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 1px;
     }
 
     .header-actions {
       display: flex;
-      gap: 6px;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .btn-icon {
-      width: 30px;
-      height: 30px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.05);
-      border-radius: 8px;
-      color: #cbd5e1;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 7px;
+      color: var(--ink-secondary);
       cursor: pointer;
-      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-icon:hover {
-      background: rgba(88, 85, 229, 0.2);
-      border-color: rgba(88, 85, 229, 0.4);
-      color: #fff;
+      background: var(--subtle);
+      color: var(--ink);
+      border-color: var(--border-strong);
     }
 
-    .btn-icon.spinning { animation: spin 1s linear infinite; }
+    .btn-icon.spinning svg { animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     #site-info {
-      margin-top: 8px;
+      margin-top: 9px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid #F0EFEA;
     }
 
     .site-badge {
       font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
+      background: var(--subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
-    .site-flipkart { background: rgba(39, 117, 255, 0.2); color: #60a5fa; border: 1px solid rgba(39, 117, 255, 0.3); }
-    .site-amazon { background: rgba(255, 153, 0, 0.2); color: #fbbf24; border: 1px solid rgba(255, 153, 0, 0.3); }
-    .site-meesho { background: rgba(229, 62, 112, 0.2); color: #f472b6; border: 1px solid rgba(229, 62, 112, 0.3); }
-    .site-myntra { background: rgba(238, 95, 115, 0.2); color: #fb7185; border: 1px solid rgba(238, 95, 115, 0.3); }
-    .site-croma { background: rgba(0, 185, 189, 0.2); color: #2dd4bf; border: 1px solid rgba(0, 185, 189, 0.3); }
-    .site-unknown { background: rgba(160, 174, 192, 0.1); color: #94a3b8; }
+    .site-flipkart,
+    .site-amazon,
+    .site-meesho,
+    .site-myntra,
+    .site-croma {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
 
     .site-url {
       font-size: 11px;
-      color: #64748b;
+      color: var(--ink-muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       flex: 1;
     }
 
-    /* ── Tabs Bar ─────────────────── */
+    /* ── Underline Tabs (native browser feel) ─── */
     .tab-bar {
       display: flex;
-      background: #0f1220;
-      padding: 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 10px;
       gap: 2px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 7px 4px;
+      padding: 9px 4px;
       background: transparent;
       border: none;
-      border-radius: 7px;
-      color: #94a3b8;
-      font-size: 11px;
-      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 3px;
-      transition: all 0.2s ease;
+      justify-content: center;
+      gap: 4px;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .tab-btn span.tab-icon { font-size: 13px; line-height: 1; }
-    .tab-btn span.tab-title { font-size: 10px; line-height: 1; }
-
-    .tab-btn:hover { color: #e2e8f0; background: rgba(255,255,255,0.04); }
+    .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
-      color: #ffffff;
-      background: #5855E5;
-      box-shadow: 0 2px 8px rgba(88, 85, 229, 0.4);
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
     }
 
-    /* ── Status Bar ──────────────── */
-    #status-bar {
-      padding: 6px 16px;
-      background: rgba(16, 185, 129, 0.08);
-      border-bottom: 1px solid rgba(16, 185, 129, 0.12);
+    /* ── Site Authenticity Card ─── */
+    #auth-card {
+      display: none;
+      margin: 12px 14px 0;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    #auth-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
+    }
+
+    #auth-title {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 11.5px;
+    }
+
+    #auth-score {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    #auth-desc {
+      color: var(--ink-secondary);
+      margin-top: 2px;
       font-size: 11px;
-      color: #34d399;
+    }
+
+    #auth-reasons {
+      margin-top: 4px;
+      color: var(--ink-secondary);
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #auth-official-link {
+      display: none;
+      margin-top: 7px;
+      text-align: center;
+      background: var(--ink);
+      color: #FAFAF8;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+    }
+
+    /* ── Status Line ─────────────── */
+    #status-bar {
+      margin: 10px 14px 0;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
     }
 
     #status-bar.scanning {
-      background: rgba(88, 85, 229, 0.1);
-      border-color: rgba(88, 85, 229, 0.2);
-      color: #a5b4fc;
+      background: var(--subtle);
+      border-color: var(--border);
+      color: var(--ink-secondary);
     }
 
     #status-bar.error {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.2);
-      color: #f87171;
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
     }
 
     .status-dot {
@@ -198,472 +288,522 @@
       height: 6px;
       border-radius: 50%;
       background: currentColor;
+      flex-shrink: 0;
     }
-    .status-dot.pulse { animation: pulse 1.5s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .status-dot.pulse { animation: pulse 1.3s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     /* ── Tab Panels ──────────────── */
-    .tab-panel { display: none; padding-bottom: 12px; }
+    .tab-panel { display: none; padding: 12px 14px 14px; }
     .tab-panel.active { display: block; }
 
-    /* ── SHIELD TAB (Dark Pattern) ─ */
+    /* ── Single Clean Summary Strip ─ */
     #stats {
-      padding: 12px 16px;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
     }
 
     .stat-card {
-      background: linear-gradient(145deg, #131726, #181d30);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 10px;
       padding: 10px 8px;
       text-align: center;
     }
 
+    .stat-card + .stat-card {
+      border-left: 1px solid var(--border);
+    }
+
     .stat-num {
-      font-size: 22px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #a5b4fc, #5855E5);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
     }
 
-    .stat-num.danger {
-      background: linear-gradient(135deg, #fb7185, #ef4444);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .stat-num.warn {
-      background: linear-gradient(135deg, #fcd34d, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .stat-num.danger { color: var(--danger); }
+    .stat-num.warn { color: var(--ink-secondary); }
 
     .stat-label {
-      font-size: 9px;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
-    #categories { padding: 0 16px 10px; }
+    /* ── Section Header ──────────── */
     .section-header {
-      font-size: 10px;
-      font-weight: 700;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .cat-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-chip {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .cat-count { font-weight: 800; font-size: 11px; }
-
-    #list { padding: 0 16px; }
-    .item {
-      background: linear-gradient(145deg, #131726, #181d30);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      border-left: 3px solid #ef4444;
-      transition: transform 0.15s ease;
-    }
-    .item:hover { transform: translateX(2px); border-color: rgba(255,255,255,0.1); }
-    .item-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-    .item .label {
-      font-size: 10px;
-      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    /* ── Category Chips ──────────── */
+    #categories { margin-bottom: 14px; }
+
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      text-transform: capitalize;
+    }
+
+    .cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-count {
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Detection Cards ─────────── */
+    #items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      transition: border-color 0.15s ease;
+    }
+
+    .item:hover { border-color: var(--border-strong); }
+
+    .item-top {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
     }
-    .severity-badge {
-      font-size: 9px;
+
+    .item .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
       font-weight: 600;
+      text-transform: capitalize;
+      color: var(--ink);
+    }
+
+    .severity-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       padding: 2px 6px;
       border-radius: 4px;
-      text-transform: uppercase;
     }
-    .severity-high { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    .severity-medium { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-    .severity-low { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
-    .item .text { font-size: 11px; color: #cbd5e1; line-height: 1.4; margin-bottom: 5px; word-break: break-word; }
-    .item .meta { display: flex; align-items: center; gap: 10px; font-size: 10px; color: #64748b; }
-    .confidence-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
-    .confidence-fill { height: 100%; border-radius: 2px; }
 
-    /* ── PRICE GRAPH TAB ─────────── */
-    .product-hero-card {
-      margin: 12px 16px;
-      background: linear-gradient(135deg, #151a2d, #1c223a);
-      border: 1px solid rgba(88, 85, 229, 0.3);
-      border-radius: 12px;
-      padding: 12px;
+    .severity-high { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .severity-medium { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .severity-low { background: var(--subtle); color: var(--ink-secondary); border: 1px solid var(--border); }
+
+    .item .text {
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 7px;
+      word-break: break-word;
     }
+
+    .item .meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .confidence-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: #ECEAE4;
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* ── Empty State ─────────────── */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .empty-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .empty-desc { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.4; }
+
+    /* ── Price Graph Tab ─────────── */
+    .product-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
     .product-title {
       font-size: 12px;
-      font-weight: 700;
-      color: #f1f5f9;
-      line-height: 1.4;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 10px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-bottom: 8px;
     }
+
     .price-stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(0,0,0,0.25);
-      border-radius: 8px;
-      padding: 8px;
-      text-align: center;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid #F0EFEA;
     }
-    .p-label { font-size: 9px; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
-    .p-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
-    .p-cur { color: #38bdf8; }
-    .p-low { color: #34d399; }
-    .p-high { color: #f87171; }
+
+    .p-label { font-size: 10px; color: var(--ink-muted); }
+    .p-val { font-size: 13.5px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .p-cur { color: var(--ink); }
+    .p-low { color: var(--accent); }
+    .p-high { color: var(--ink-secondary); }
 
     .chart-container {
-      margin: 0 16px 12px;
-      background: #111422;
-      border: 1px solid rgba(255,255,255,0.06);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
     }
+
     .chart-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .range-selector { display: flex; gap: 4px; }
-    .range-btn {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid transparent;
-      color: #94a3b8;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 3px 6px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .range-btn.active {
-      background: #5855E5;
-      color: white;
+      margin-bottom: 8px;
     }
 
-    .svg-chart {
-      width: 100%;
-      height: 110px;
-      overflow: visible;
+    .range-selector { display: flex; gap: 3px; }
+    .range-btn {
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      cursor: pointer;
     }
+    .range-btn.active { background: var(--ink); color: #FAFAF8; border-color: var(--ink); }
+
+    .svg-chart { width: 100%; height: 110px; display: block; }
 
     .verdict-box {
-      margin: 0 16px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
       padding: 10px 12px;
       display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .verdict-box.warning {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+
+    .verdict-icon { font-size: 13px; line-height: 1.4; flex-shrink: 0; color: var(--accent); font-weight: 700; }
+    .verdict-box.warning .verdict-icon { color: var(--warn); }
+    .verdict-title { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .verdict-desc { font-size: 11px; color: var(--ink-secondary); margin-top: 2px; line-height: 1.4; }
+
+    /* ── Compare Tab ─────────────── */
+    .compare-list { display: flex; flex-direction: column; gap: 7px; }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
     }
-    .verdict-box.warning {
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.25);
-    }
-    .verdict-icon { font-size: 20px; line-height: 1; }
-    .verdict-title { font-size: 11px; font-weight: 700; color: #10b981; }
-    .verdict-box.warning .verdict-title { color: #f59e0b; }
-    .verdict-desc { font-size: 10px; color: #cbd5e1; margin-top: 2px; line-height: 1.3; }
-
-    /* ── COMPARE TAB ─────────────── */
-    .compare-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
-    .compare-card {
-      background: #141829;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .compare-card.lowest {
-      border-color: rgba(16, 185, 129, 0.4);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), #141829);
-    }
-    .store-info { display: flex; align-items: center; gap: 9px; }
+    .compare-card.lowest { border-color: var(--accent-border); background: var(--accent-soft); }
+    .store-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .store-logo-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: #0f172a;
+      width: 28px; height: 28px; border-radius: 7px; background: var(--subtle);
+      border: 1px solid var(--border); color: var(--ink); font-weight: 600;
+      font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .store-name { font-size: 12px; font-weight: 700; color: #f8fafc; }
-    .store-delivery { font-size: 10px; color: #64748b; }
-    .store-price-action { text-align: right; }
-    .store-price { font-size: 14px; font-weight: 800; color: #f8fafc; }
-    .store-lowest-tag {
-      font-size: 9px;
-      font-weight: 700;
-      background: #10b981;
-      color: white;
-      padding: 1px 5px;
-      border-radius: 3px;
-      display: inline-block;
-      margin-bottom: 2px;
-    }
+    .store-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .store-delivery { font-size: 10.5px; color: var(--ink-muted); }
+    .store-price-action { text-align: right; flex-shrink: 0; }
+    .store-lowest-tag { font-size: 9px; font-weight: 600; color: var(--accent); letter-spacing: 0.03em; }
+    .store-price { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; font-variant-numeric: tabular-nums; }
     .btn-buy {
-      font-size: 10px;
-      font-weight: 700;
-      color: #5855E5;
+      display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent);
       text-decoration: none;
-      display: block;
-      margin-top: 2px;
     }
+    .btn-buy:hover { text-decoration: underline; }
 
-    /* ── COUPONS TAB ─────────────── */
-    .coupon-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+    /* ── Coupons Tab ─────────────── */
+    .coupon-list { display: flex; flex-direction: column; gap: 8px; }
     .coupon-card {
-      background: #141829;
-      border: 1px dashed rgba(88, 85, 229, 0.4);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 10px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .coupon-code-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: #818cf8;
-      background: rgba(88, 85, 229, 0.15);
-      border: 1px solid rgba(88, 85, 229, 0.3);
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.05em;
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--subtle);
+      border: 1px dashed var(--border-strong);
+      padding: 2px 7px;
+      border-radius: 5px;
     }
-    .coupon-desc { font-size: 11px; color: #cbd5e1; margin-top: 4px; font-weight: 500; }
+    .coupon-desc { font-size: 11px; color: var(--ink-muted); margin-top: 4px; line-height: 1.35; }
     .btn-copy {
-      background: #5855E5;
-      color: white;
-      border: none;
-      border-radius: 6px;
       padding: 6px 10px;
-      font-size: 10px;
-      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .btn-copy:hover { background: #4744d4; }
-    .btn-copy.copied { background: #10b981; }
+    .btn-copy:hover { background: var(--subtle); }
+    .btn-copy.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* ── PRICE ALERT TAB ─────────── */
-    .alert-panel-content { padding: 14px 16px; }
+    /* ── Alert Tab ───────────────── */
     .alert-form-card {
-      background: #141829;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
     }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 5px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
     .form-input {
       width: 100%;
-      background: #0b0e17;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 8px 12px;
-      color: white;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
       font-size: 12px;
-      font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
     }
-    .form-input:focus { border-color: #5855E5; }
+    .form-input:focus { border-color: var(--ink); background: var(--surface); }
     .btn-set-alert {
       width: 100%;
-      background: #5855E5;
-      color: white;
-      border: none;
-      padding: 10px;
+      height: 36px;
       border-radius: 8px;
+      border: none;
+      background: var(--ink);
+      color: #FAFAF8;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
     }
-    .btn-set-alert:hover { background: #4744d4; }
+    .btn-set-alert:hover { background: #292524; }
     .alert-success {
       display: none;
-      margin-top: 10px;
-      padding: 8px 10px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 6px;
-      color: #34d399;
+      margin-top: 9px;
+      padding: 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
       font-size: 11px;
-      text-align: center;
       font-weight: 600;
+      text-align: center;
     }
 
-    /* ── Footer ───────────────────── */
+    /* ── Footer ──────────────────── */
     #footer {
-      padding: 10px 16px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      background: #0a0c14;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
-      color: #64748b;
-      position: sticky;
-      bottom: 0;
+      font-size: 11px;
+      color: var(--ink-muted);
     }
 
     #footer a {
-      color: #818cf8;
-      text-decoration: none;
+      color: var(--ink);
       font-weight: 600;
+      text-decoration: none;
     }
-    #footer a:hover { text-decoration: underline; color: #a5b4fc; }
-
-    /* Empty state */
-    .empty-state { padding: 30px 16px; text-align: center; }
-    .empty-icon { font-size: 32px; margin-bottom: 8px; opacity: 0.8; }
-    .empty-title { font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
-    .empty-desc { font-size: 11px; color: #64748b; line-height: 1.4; }
+    #footer a:hover { color: var(--accent); text-decoration: underline; }
   </style>
 </head>
 <body>
-  <!-- Header with Brand & Tools -->
+  <!-- Header -->
   <div id="header">
     <div class="header-top">
       <div class="header-brand">
-        <div class="brand-logo">🛡️</div>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L19 6V12.2C19 16.2 15.9 19.6 12 21C8.1 19.6 5 16.2 5 12.2V6L12 3Z" stroke="#FAFAF8" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 12.2L11.1 14.3L15.4 9.8" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="brand-text">
-          <h1>ShopShield AI</h1>
-          <div class="tagline">Dark Pattern Shield & Price Tracker</div>
+          <h1>ShopShield</h1>
+          <div class="tagline">Shopping guard &amp; price tracker</div>
         </div>
       </div>
+
       <div class="header-actions">
-        <button class="btn-icon" id="btn-rescan" title="Rescan page">🔄</button>
-        <button class="btn-icon" id="btn-toggle" title="Toggle dark pattern highlights">👁️</button>
+        <button class="btn-icon" id="btn-rescan" title="Rescan page" aria-label="Rescan page">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+        <button class="btn-icon" id="btn-toggle" title="Hide highlights on page" aria-label="Toggle highlights">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
       </div>
     </div>
+
     <div id="site-info">
-      <span class="site-badge site-unknown" id="site-badge">—</span>
-      <span class="site-url" id="site-url">Loading page details...</span>
+      <span class="site-badge site-unknown" id="site-badge">checking</span>
+      <span class="site-url" id="site-url">Inspecting current tab...</span>
     </div>
   </div>
 
-  <!-- Tab Bar Navigation -->
+  <!-- Tabs -->
   <div class="tab-bar">
-    <button class="tab-btn active" data-tab="shield">
-      <span class="tab-icon">🛡️</span>
-      <span class="tab-title">Shield</span>
-    </button>
-    <button class="tab-btn" data-tab="graph">
-      <span class="tab-icon">📈</span>
-      <span class="tab-title">Graph</span>
-    </button>
-    <button class="tab-btn" data-tab="compare">
-      <span class="tab-icon">⚖️</span>
-      <span class="tab-title">Compare</span>
-    </button>
-    <button class="tab-btn" data-tab="coupons">
-      <span class="tab-icon">🏷️</span>
-      <span class="tab-title">Coupons</span>
-    </button>
-    <button class="tab-btn" data-tab="alert">
-      <span class="tab-icon">🔔</span>
-      <span class="tab-title">Alert</span>
-    </button>
+    <button class="tab-btn active" data-tab="shield">Shield</button>
+    <button class="tab-btn" data-tab="graph">History</button>
+    <button class="tab-btn" data-tab="compare">Compare</button>
+    <button class="tab-btn" data-tab="coupons">Coupons</button>
+    <button class="tab-btn" data-tab="alert">Alert</button>
   </div>
 
-  <!-- Site Authenticity & Anti-Phishing Banner -->
-  <div id="auth-card" style="margin:10px 14px 4px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);font-size:11px;line-height:1.4;display:none;">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <div style="display:flex;align-items:center;gap:6px;font-weight:700;" id="auth-title">Checking site authenticity...</div>
-      <span id="auth-score" style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,0.08);"></span>
+  <!-- Site Authenticity Status -->
+  <div id="auth-card">
+    <div id="auth-top">
+      <div id="auth-title">Checking authenticity...</div>
+      <span id="auth-score"></span>
     </div>
-    <div id="auth-desc" style="color:#94a3b8;margin-top:4px;font-size:10.5px;"></div>
-    <div id="auth-reasons" style="margin-top:5px;padding-left:14px;color:#cbd5e1;font-size:10px;"></div>
-    <a id="auth-official-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;margin-top:7px;text-align:center;background:#10b981;color:#052e16;font-weight:800;font-size:10.5px;padding:6px 8px;border-radius:7px;text-decoration:none;">Open Official Store →</a>
+    <div id="auth-desc"></div>
+    <div id="auth-reasons"></div>
+    <a id="auth-official-link" href="#" target="_blank" rel="noopener noreferrer">Open Official Store</a>
   </div>
 
   <!-- Status Bar -->
   <div id="status-bar" class="scanning">
     <span class="status-dot pulse"></span>
-    <span id="status-text">Analyzing page with AI & Rule Engine...</span>
+    <span id="status-text">Scanning page...</span>
   </div>
 
-  <!-- TAB 1: SHIELD (Dark Pattern Scanner) -->
+  <!-- TAB 1: SHIELD -->
   <div class="tab-panel active" id="panel-shield">
     <div id="stats">
       <div class="stat-card">
-        <div class="stat-num" id="total-count">—</div>
+        <div class="stat-num" id="total-count">0</div>
         <div class="stat-label">Patterns</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num danger" id="high-count">—</div>
-        <div class="stat-label">High Risk</div>
+        <div class="stat-num danger" id="high-count">0</div>
+        <div class="stat-label">High risk</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num warn" id="scanned-count">—</div>
-        <div class="stat-label">Elements</div>
+        <div class="stat-num warn" id="scanned-count">0</div>
+        <div class="stat-label">Checked</div>
       </div>
     </div>
 
     <div id="categories" style="display:none;">
-      <div class="section-header">Category Breakdown</div>
+      <div class="section-header">Breakdown</div>
       <div class="cat-grid" id="cat-grid"></div>
     </div>
 
     <div id="list">
       <div class="section-header">
-        <span>Detected Patterns</span>
+        <span>Detected patterns</span>
         <span id="list-count"></span>
       </div>
       <div id="items"></div>
     </div>
   </div>
 
-  <!-- TAB 2: PRICE GRAPH -->
+  <!-- TAB 2: PRICE HISTORY -->
   <div class="tab-panel" id="panel-graph">
     <div class="product-hero-card">
       <div class="product-title" id="graph-prod-title">Open a product page to view its live price</div>
@@ -673,11 +813,11 @@
           <div class="p-val p-cur" id="graph-cur-price">—</div>
         </div>
         <div>
-          <div class="p-label">Observed Low</div>
+          <div class="p-label">Low</div>
           <div class="p-val p-low" id="graph-low-price">—</div>
         </div>
         <div>
-          <div class="p-label">Observed High</div>
+          <div class="p-label">High</div>
           <div class="p-val p-high" id="graph-high-price">—</div>
         </div>
       </div>
@@ -685,7 +825,7 @@
 
     <div class="chart-container">
       <div class="chart-header">
-        <span style="font-size:11px;font-weight:700;color:#94a3b8;" id="chart-meta-label">LIVE PRICE HISTORY</span>
+        <span style="font-size:10px;font-weight:600;color:#78716C;letter-spacing:0.04em;" id="chart-meta-label">PRICE HISTORY</span>
         <div class="range-selector">
           <button class="range-btn" data-range="1m">1M</button>
           <button class="range-btn active" data-range="3m">3M</button>
@@ -693,64 +833,51 @@
           <button class="range-btn" data-range="1y">1Y</button>
         </div>
       </div>
-      <svg class="svg-chart" viewBox="0 0 360 110" id="price-svg">
-        <defs>
-          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5855E5" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#5855E5" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-      </svg>
+      <svg class="svg-chart" viewBox="0 0 360 110" id="price-svg"></svg>
     </div>
 
     <div class="verdict-box" id="verdict-box">
-      <div class="verdict-icon" id="verdict-icon">📊</div>
+      <div class="verdict-icon" id="verdict-icon">i</div>
       <div>
-        <div class="verdict-title" id="verdict-title">Tracking Ready</div>
-        <div class="verdict-desc" id="verdict-desc">Visit any product page on Amazon, Flipkart, Myntra, Meesho or Croma to record its live price and build real history.</div>
+        <div class="verdict-title" id="verdict-title">Tracking ready</div>
+        <div class="verdict-desc" id="verdict-desc">Visit any product page on a supported store to log its real price over time.</div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: COMPARE STORES -->
+  <!-- TAB 3: COMPARE -->
   <div class="tab-panel" id="panel-compare">
-    <div class="compare-list" id="compare-list">
-      <!-- Injected by popup.js -->
-    </div>
+    <div class="compare-list" id="compare-list"></div>
   </div>
 
   <!-- TAB 4: COUPONS -->
   <div class="tab-panel" id="panel-coupons">
-    <div class="coupon-list" id="coupon-list">
-      <!-- Injected by popup.js -->
-    </div>
+    <div class="coupon-list" id="coupon-list"></div>
   </div>
 
-  <!-- TAB 5: PRICE ALERT -->
+  <!-- TAB 5: ALERT -->
   <div class="tab-panel" id="panel-alert">
-    <div class="alert-panel-content">
-      <div class="alert-form-card">
-        <h3 style="font-size:13px;font-weight:700;margin-bottom:6px;color:#f8fafc;">Set Price Drop Watcher</h3>
-        <p style="font-size:11px;color:#94a3b8;margin-bottom:12px;line-height:1.4;">We'll watch this product around the clock and alert you the second its price drops.</p>
+    <div class="alert-form-card">
+      <h3 style="font-size:13px;font-weight:600;margin-bottom:4px;color:#141413;">Price drop alert</h3>
+      <p style="font-size:11px;color:#78716C;margin-bottom:12px;line-height:1.4;">Save a target price for this item to track drops automatically.</p>
 
-        <div class="form-group">
-          <label>Target Price (₹)</label>
-          <input type="number" id="alert-price" class="form-input" placeholder="e.g. 68999" />
-        </div>
-        <div class="form-group">
-          <label>Email / Phone for Notification</label>
-          <input type="text" id="alert-contact" class="form-input" placeholder="you@example.com" />
-        </div>
-        <button class="btn-set-alert" id="btn-save-alert">Activate Price Alert</button>
-        <div class="alert-success" id="alert-success">✓ Price watcher activated successfully!</div>
+      <div class="form-group">
+        <label>Target price (₹)</label>
+        <input type="number" id="alert-price" class="form-input" placeholder="e.g. 68999" />
       </div>
+      <div class="form-group">
+        <label>Email or phone</label>
+        <input type="text" id="alert-contact" class="form-input" placeholder="you@example.com" />
+      </div>
+      <button class="btn-set-alert" id="btn-save-alert">Save alert</button>
+      <div class="alert-success" id="alert-success">Alert saved successfully</div>
     </div>
   </div>
 
-  <!-- Global Footer -->
+  <!-- Footer -->
   <div id="footer">
-    <span>ShopShield AI v3.3 · Authenticity &amp; Dark Pattern Guard</span>
-    <a href="https://shopshield.tguneev.workers.dev" target="_blank" rel="noopener noreferrer">Open Web App →</a>
+    <span>ShopShield v3.4</span>
+    <a href="https://shopshield.tguneev.workers.dev" target="_blank" rel="noopener noreferrer">Open web app →</a>
   </div>
 
   <script src="popup.js"></script>

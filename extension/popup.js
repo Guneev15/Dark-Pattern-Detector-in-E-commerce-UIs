@@ -12,25 +12,25 @@ function escapeHtml(str) {
 }
 
 const LABEL_COLORS = {
-  fake_urgency: "#f87171",
-  hidden_costs: "#fb923c",
-  confirmshaming: "#a78bfa",
-  trick_questions: "#fbbf24",
-  forced_continuity: "#60a5fa",
-  roach_motel: "#f87171",
-  misdirection: "#34d399",
-  social_proof_manipulation: "#22d3ee"
+  fake_urgency: "#B42318",
+  hidden_costs: "#C2410C",
+  confirmshaming: "#7C3AED",
+  trick_questions: "#B45309",
+  forced_continuity: "#1D4ED8",
+  roach_motel: "#B42318",
+  misdirection: "#115E59",
+  social_proof_manipulation: "#0E7490"
 };
 
 const LABEL_ICONS = {
-  fake_urgency: "⏰",
-  hidden_costs: "💰",
-  confirmshaming: "😔",
-  trick_questions: "❓",
-  forced_continuity: "🔄",
-  roach_motel: "🪤",
-  misdirection: "🎯",
-  social_proof_manipulation: "👥"
+  fake_urgency: "•",
+  hidden_costs: "•",
+  confirmshaming: "•",
+  trick_questions: "•",
+  forced_continuity: "•",
+  roach_motel: "•",
+  misdirection: "•",
+  social_proof_manipulation: "•"
 };
 
 const LABEL_DESCRIPTIONS = {
@@ -136,15 +136,12 @@ function buildCategoryBreakdown(flagged) {
   const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
   sorted.forEach(([label, count]) => {
-    const color = LABEL_COLORS[label] || '#718096';
-    const icon = LABEL_ICONS[label] || '⚠️';
+    const color = LABEL_COLORS[label] || '#78716C';
     const chip = document.createElement('div');
     chip.className = 'cat-chip';
-    chip.style.color = color;
-    chip.style.borderColor = color + '40';
     chip.title = LABEL_DESCRIPTIONS[label] || '';
     chip.innerHTML = `
-      <span>${icon}</span>
+      <span class="cat-dot" style="background:${color};"></span>
       <span>${label.replace(/_/g, ' ')}</span>
       <span class="cat-count">${count}</span>
     `;
@@ -160,9 +157,9 @@ function buildDetectionList(flagged) {
   if (flagged.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <div class="empty-icon">🛡️</div>
-        <div class="empty-title">Clean & Fair UI</div>
-        <div class="empty-desc">No deceptive patterns, fake timers, or sneaky add-ons detected on this page.</div>
+        <div class="empty-icon">✓</div>
+        <div class="empty-title">No patterns detected</div>
+        <div class="empty-desc">This page looks clean without fake timers, hidden fees or guilt prompts.</div>
       </div>
     `;
     listCount.textContent = '';
@@ -173,24 +170,22 @@ function buildDetectionList(flagged) {
   const sorted = [...flagged].sort((a, b) => b.confidence - a.confidence);
 
   sorted.forEach((f) => {
-    const color = LABEL_COLORS[f.label] || '#f87171';
-    const icon = LABEL_ICONS[f.label] || '⚠️';
+    const color = LABEL_COLORS[f.label] || '#B42318';
     const confPercent = Math.round(f.confidence * 100);
 
     const div = document.createElement('div');
     div.className = 'item';
-    div.style.borderLeftColor = color;
     div.title = LABEL_DESCRIPTIONS[f.label] || '';
 
     div.innerHTML = `
       <div class="item-top">
-        <div class="label" style="color:${color}">
-          <span>${icon}</span>
+        <div class="label">
+          <span class="cat-dot" style="background:${color};"></span>
           ${f.label.replace(/_/g, ' ')}
         </div>
         <span class="severity-badge severity-${f.severity}">${f.severity}</span>
       </div>
-      <div class="text">"${escapeHtml(f.text)}"</div>
+      <div class="text">&ldquo;${escapeHtml(f.text)}&rdquo;</div>
       <div class="meta">
         <span>${confPercent}% confidence</span>
         <div class="confidence-bar">
@@ -223,16 +218,16 @@ function drawPriceChart(history) {
   const gradDef = `
     <defs>
       <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#5855E5" stop-opacity="0.5"/>
-        <stop offset="100%" stop-color="#5855E5" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#115E59" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#115E59" stop-opacity="0"/>
       </linearGradient>
     </defs>
   `;
 
   if (!history || history.length === 0) {
     svg.innerHTML = gradDef + `
-      <line x1="16" y1="55" x2="344" y2="55" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
-      <text x="180" y="48" text-anchor="middle" fill="#64748b" font-size="11" font-family="Inter, sans-serif">No product price detected on this tab yet</text>
+      <line x1="16" y1="55" x2="344" y2="55" stroke="#D6D3CB" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="180" y="48" text-anchor="middle" fill="#78716C" font-size="11" font-family="-apple-system, Segoe UI, sans-serif">No product price detected on this tab yet</text>
     `;
     return;
   }
@@ -251,10 +246,10 @@ function drawPriceChart(history) {
     const pStr = `₹${prices[0].toLocaleString('en-IN')}`;
     const dStr = formatShortDate(history[0].recorded_at) || 'Today';
     svg.innerHTML = gradDef + `
-      <line x1="${padX}" y1="${y}" x2="${360 - padX}" y2="${y}" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 4"/>
-      <circle cx="180" cy="${y}" r="6" fill="#34d399" stroke="#0f172a" stroke-width="2.5"/>
-      <text x="180" y="${y - 14}" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" font-family="Inter, sans-serif">${pStr} (${dStr})</text>
-      <text x="180" y="102" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">1st snapshot recorded — revisit later to see price changes</text>
+      <line x1="${padX}" y1="${y}" x2="${360 - padX}" y2="${y}" stroke="#115E59" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="180" cy="${y}" r="5" fill="#115E59" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="180" y="${y - 12}" text-anchor="middle" fill="#141413" font-size="11" font-weight="600" font-family="-apple-system, Segoe UI, sans-serif">${pStr} (${dStr})</text>
+      <text x="180" y="102" text-anchor="middle" fill="#78716C" font-size="9.5" font-family="-apple-system, Segoe UI, sans-serif">First snapshot saved — revisit later to see changes</text>
     `;
     return;
   }
@@ -276,11 +271,11 @@ function drawPriceChart(history) {
 
   svg.innerHTML = gradDef + `
     <path d="${areaD}" fill="url(#chartGrad)"/>
-    <path d="${lineD}" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${lowPt.x.toFixed(1)}" cy="${lowPt.y.toFixed(1)}" r="4" fill="#34d399"/>
-    <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-    <text x="${padX}" y="102" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">${escapeHtml(firstDate)}</text>
-    <text x="${360 - padX}" y="102" text-anchor="end" fill="#64748b" font-size="9.5" font-family="Inter, sans-serif">${escapeHtml(lastDate)}</text>
+    <path d="${lineD}" fill="none" stroke="#115E59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${lowPt.x.toFixed(1)}" cy="${lowPt.y.toFixed(1)}" r="3.5" fill="#115E59"/>
+    <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4.5" fill="#141413" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="${padX}" y="102" fill="#78716C" font-size="9.5" font-family="-apple-system, Segoe UI, sans-serif">${escapeHtml(firstDate)}</text>
+    <text x="${360 - padX}" y="102" text-anchor="end" fill="#78716C" font-size="9.5" font-family="-apple-system, Segoe UI, sans-serif">${escapeHtml(lastDate)}</text>
   `;
 }
 
@@ -623,7 +618,7 @@ document.getElementById('btn-rescan').addEventListener('click', () => {
 document.getElementById('btn-toggle').addEventListener('click', () => {
   highlightsVisible = !highlightsVisible;
   const btn = document.getElementById('btn-toggle');
-  btn.textContent = highlightsVisible ? '👁️' : '👁️‍🗨️';
+  btn.style.opacity = highlightsVisible ? '1' : '0.45';
   btn.title = highlightsVisible ? 'Hide highlights on page' : 'Show highlights on page';
 
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -651,22 +646,24 @@ function renderAuthenticity(auth) {
   link.style.display = 'none';
 
   if (auth.verdict === 'verified') {
-    card.style.background = 'rgba(17, 94, 89, 0.22)';
-    card.style.borderColor = 'rgba(45, 212, 191, 0.35)';
-    title.style.color = '#5eead4';
-    title.textContent = `✓ Verified Official Store (${auth.matchedBrand || auth.hostname})`;
+    card.style.background = '#F0FDFA';
+    card.style.borderColor = '#CCFBF1';
+    title.style.color = '#115E59';
+    title.textContent = `Verified official store · ${auth.matchedBrand || auth.hostname}`;
     score.textContent = 'HTTPS';
-    score.style.background = 'rgba(45, 212, 191, 0.16)';
-    score.style.color = '#99f6e4';
-    desc.textContent = auth.recommendation || `Confirmed authentic domain: ${auth.hostname}`;
+    score.style.background = '#FFFFFF';
+    score.style.color = '#115E59';
+    score.style.border = '1px solid #CCFBF1';
+    desc.textContent = `${auth.hostname} matches the authentic domain.`;
   } else if (auth.verdict === 'phishing_risk') {
-    card.style.background = 'rgba(153, 27, 27, 0.35)';
-    card.style.borderColor = 'rgba(239, 68, 68, 0.55)';
-    title.style.color = '#fca5a5';
-    title.textContent = '🚨 Possible Clone / Phishing Site';
+    card.style.background = '#FEF3F2';
+    card.style.borderColor = '#FECACA';
+    title.style.color = '#B42318';
+    title.textContent = 'Possible clone / phishing site';
     score.textContent = `Risk ${auth.riskScore}/100`;
-    score.style.background = 'rgba(239, 68, 68, 0.28)';
-    score.style.color = '#fee2e2';
+    score.style.background = '#FFFFFF';
+    score.style.color = '#B42318';
+    score.style.border = '1px solid #FECACA';
     desc.textContent = auth.recommendation || 'Do not enter passwords, cards or UPI details.';
     (auth.reasons || []).slice(0, 3).forEach(r => {
       const li = document.createElement('div');
@@ -675,17 +672,18 @@ function renderAuthenticity(auth) {
     });
     if (auth.officialDomain) {
       link.href = auth.officialDomain;
-      link.textContent = `Open Official ${auth.matchedBrand || 'Store'} →`;
+      link.textContent = `Open official ${auth.matchedBrand || 'store'}`;
       link.style.display = 'block';
     }
   } else if (auth.verdict === 'suspicious') {
-    card.style.background = 'rgba(146, 64, 14, 0.28)';
-    card.style.borderColor = 'rgba(245, 158, 11, 0.45)';
-    title.style.color = '#fcd34d';
-    title.textContent = '⚠️ Suspicious Website — Verify URL';
+    card.style.background = '#FFFBEB';
+    card.style.borderColor = '#FDE68A';
+    title.style.color = '#92400E';
+    title.textContent = 'Suspicious website — verify URL';
     score.textContent = `Risk ${auth.riskScore}/100`;
-    score.style.background = 'rgba(245, 158, 11, 0.22)';
-    score.style.color = '#fef3c7';
+    score.style.background = '#FFFFFF';
+    score.style.color = '#92400E';
+    score.style.border = '1px solid #FDE68A';
     desc.textContent = auth.recommendation || 'Double-check the web address before ordering.';
     (auth.reasons || []).slice(0, 2).forEach(r => {
       const li = document.createElement('div');
@@ -694,18 +692,19 @@ function renderAuthenticity(auth) {
     });
     if (auth.officialDomain) {
       link.href = auth.officialDomain;
-      link.textContent = `Verify on Official ${auth.matchedBrand || 'Store'} →`;
+      link.textContent = `Verify on official ${auth.matchedBrand || 'store'}`;
       link.style.display = 'block';
     }
   } else {
-    card.style.background = 'rgba(255, 255, 255, 0.04)';
-    card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-    title.style.color = '#cbd5e1';
-    title.textContent = 'ℹ️ Unverified Store';
+    card.style.background = '#FFFFFF';
+    card.style.borderColor = '#E7E5E0';
+    title.style.color = '#141413';
+    title.textContent = 'Unverified store';
     score.textContent = auth.protocol === 'https:' ? 'HTTPS' : 'HTTP';
-    score.style.background = 'rgba(255, 255, 255, 0.08)';
-    score.style.color = '#cbd5e1';
-    desc.textContent = auth.recommendation || `Domain "${auth.hostname}" is not on the verified list.`;
+    score.style.background = '#F4F3EF';
+    score.style.color = '#57534E';
+    score.style.border = '1px solid #E7E5E0';
+    desc.textContent = `${auth.hostname} is not on the verified list.`;
   }
 }
 
