@@ -595,6 +595,7 @@ const flagElements = async () => {
   }
 
   const flagged = [];
+  const flaggedElements = [];
 
   predictions.forEach((pred, idx) => {
     if (!items[idx] || pred.label === "not_dark" || pred.confidence < 0.50) return;
@@ -615,6 +616,7 @@ const flagElements = async () => {
     el.setAttribute("data-dpd-confidence", String(pred.confidence));
     el.setAttribute("data-dpd-text", pred.text);
     el.setAttribute("data-dpd-icon", icon);
+    el.setAttribute("data-dpd-idx", String(flagged.length));
 
     el.addEventListener("mouseenter", () => showTooltip(el));
     el.addEventListener("mouseleave", hideTooltip);
@@ -625,8 +627,10 @@ const flagElements = async () => {
       confidence: pred.confidence,
       severity: pred.severity
     });
+    flaggedElements.push(el);
   });
 
+  window.__shopshieldFlaggedEls = flaggedElements;
   storeResults(flagged, items.length, apiError);
   return flagged;
 };
@@ -666,10 +670,169 @@ function clearHighlights() {
   });
 }
 
-// ── On-Page Floating ShopShield Widget (100% Real Page Data) ───────────────
-function injectFloatingWidget(flagged = [], priceInfo = null) {
+// ── Build Live Authenticity Block HTML for Floating Widget ─────────────────
+function getFallbackAuth() {
+  const host = window.location.hostname.toLowerCase().replace(/^www\./, "");
+  const isHttps = window.location.protocol === "https:";
+  const verifiedMap = {
+    "amazon.in": "Amazon India",
+    "amazon.com": "Amazon",
+    "flipkart.com": "Flipkart",
+    "meesho.com": "Meesho",
+    "myntra.com": "Myntra",
+    "croma.com": "Croma",
+    "tatacliq.com": "Tata Cliq",
+    "ajio.com": "Ajio",
+    "nykaa.com": "Nykaa"
+  };
+  for (const [domain, brand] of Object.entries(verifiedMap)) {
+    if (host === domain || host.endsWith("." + domain)) {
+      return {
+        hostname: host,
+        protocol: window.location.protocol,
+        verdict: isHttps ? "verified" : "suspicious",
+        riskScore: isHttps ? 0 : 55,
+        matchedBrand: brand,
+        officialDomain: `https://www.${domain}`,
+        reasons: [isHttps ? `Verified official ${brand} domain over HTTPS.` : `Matches ${brand} but uses unencrypted HTTP.`]
+      };
+    }
+  }
+  return {
+    hostname: host,
+    protocol: window.location.protocol,
+    verdict: "unknown",
+    riskScore: 0,
+    matchedBrand: null,
+    officialDomain: null,
+    reasons: ["Store not on verified list."]
+  };
+}
+
+function buildAuthBlockHtml(auth) {
+  const a = auth || window.__shopshieldAuthResult || getFallbackAuth();
+  const host = escapeHtml(a.hostname || window.location.hostname);
+  const proto = a.protocol === "https:" ? "HTTPS" : "HTTP";
+
+  if (a.verdict === "verified") {
+    return `
+      <div style="background:#0f2e2b; border:1px solid rgba(45,212,191,0.35); border-radius:10px; padding:9px 11px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="color:#5eead4; font-weight:700; font-size:11.5px;">✓ Verified Official Store</span>
+          <span style="color:#99f6e4; background:rgba(45,212,191,0.14); font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:999px;">${proto}</span>
+        </div>
+        <div style="color:#a7f3d0; font-size:10.5px; margin-top:3px; opacity:0.9;">
+          ${escapeHtml(a.matchedBrand || host)} · ${host}
+        </div>
+      </div>
+    `;
+  }
+
+  if (a.verdict === "phishing_risk") {
+    const reason = escapeHtml((a.reasons && a.reasons[0]) || "High clone or phishing risk detected.");
+    const officialBtn = a.officialDomain
+      ? `<a href="${escapeHtml(a.officialDomain)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:6px; color:#fee2e2; font-weight:700; font-size:10.5px; text-decoration:underline;">Open official ${escapeHtml(a.matchedBrand || "store")} →</a>`
+      : "";
+    return `
+      <div style="background:#450a0a; border:1px solid rgba(239,68,68,0.6); border-radius:10px; padding:9px 11px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="color:#fca5a5; font-weight:700; font-size:11.5px;">🚨 Possible Clone / Phishing</span>
+          <span style="color:#fee2e2; background:rgba(239,68,68,0.3); font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:999px;">Risk ${a.riskScore}/100</span>
+        </div>
+        <div style="color:#fecaca; font-size:10.5px; margin-top:3px; line-height:1.35;">${reason}</div>
+        ${officialBtn}
+      </div>
+    `;
+  }
+
+  if (a.verdict === "suspicious") {
+    const reason = escapeHtml((a.reasons && a.reasons[0]) || "Double-check this domain before ordering.");
+    return `
+      <div style="background:#451a03; border:1px solid rgba(245,158,11,0.5); border-radius:10px; padding:9px 11px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span style="color:#fcd34d; font-weight:700; font-size:11.5px;">⚠ Suspicious Website</span>
+          <span style="color:#fef3c7; background:rgba(245,158,11,0.22); font-size:9.5px; font-weight:700; padding:1px 6px; border-radius:999px;">Risk ${a.riskScore}/100</span>
+        </div>
+        <div style="color:#fde68a; font-size:10.5px; margin-top:3px; line-height:1.35;">${reason}</div>
+      </div>
+    `;
+  }
+
+  return `
+    <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:9px 11px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span style="color:#e7e5e0; font-weight:600; font-size:11.5px;">Unverified Store</span>
+        <span style="color:#a8a29e; background:rgba(255,255,255,0.08); font-size:9.5px; font-weight:600; padding:1px 6px; border-radius:999px;">${proto}</span>
+      </div>
+      <div style="color:#a8a29e; font-size:10.5px; margin-top:2px;">${host} · Double-check URL before paying</div>
+    </div>
+  `;
+}
+
+// ── Build Interactive Trap List HTML for Floating Widget ───────────────────
+function buildTrapsListHtml(flagged = []) {
+  if (!flagged.length) {
+    return `
+      <div style="background:rgba(17,94,89,0.18); border:1px solid rgba(45,212,191,0.25); border-radius:10px; padding:10px 11px; font-size:11px; color:#a7f3d0; line-height:1.4;">
+        ✓ No deceptive countdowns, hidden fee warnings or confirmshaming cues detected on this page.
+      </div>
+    `;
+  }
+
+  const sorted = flagged
+    .map((item, origIdx) => ({ ...item, origIdx }))
+    .sort((a, b) => b.confidence - a.confidence);
+
+  const rows = sorted
+    .map((f) => {
+      const color = LABEL_COLORS[f.label] || "#f87171";
+      const icon = LABEL_ICONS[f.label] || "⚠";
+      const labelTitle = escapeHtml(f.label.replace(/_/g, " "));
+      const confPct = Math.round(f.confidence * 100);
+      const sevLabel = f.severity === "high" ? "HIGH" : f.severity === "medium" ? "MED" : "LOW";
+      const sevBg = f.severity === "high" ? "rgba(239,68,68,0.22)" : "rgba(245,158,11,0.2)";
+      const sevColor = f.severity === "high" ? "#fca5a5" : "#fde68a";
+
+      return `
+        <button type="button" class="ss-trap-item" data-trap-idx="${f.origIdx}" style="
+          width:100%; text-align:left; background:rgba(255,255,255,0.04);
+          border:1px solid rgba(255,255,255,0.07); border-left:3px solid ${color};
+          border-radius:8px; padding:8px 9px; cursor:pointer; display:flex; flex-direction:column; gap:4px;
+          font-family:inherit; transition:background 0.15s ease;
+        ">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
+            <span style="color:${color}; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
+              ${icon} ${labelTitle}
+            </span>
+            <span style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+              <span style="background:${sevBg}; color:${sevColor}; font-size:9px; font-weight:700; padding:1px 5px; border-radius:4px;">${sevLabel}</span>
+              <span style="color:#a8a29e; font-size:9.5px;">${confPct}%</span>
+            </span>
+          </div>
+          <div style="color:#e7e5e0; font-size:11px; line-height:1.35; word-break:break-word;">
+            &ldquo;${escapeHtml(f.text)}&rdquo;
+          </div>
+        </button>
+      `;
+    })
+    .join("");
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#a8a29e;">
+      <span>Detected Traps (${flagged.length})</span>
+      <span style="font-weight:500; text-transform:none; letter-spacing:0;">Click to locate</span>
+    </div>
+    <div id="ss-traps-scroll" style="display:flex; flex-direction:column; gap:6px; max-height:185px; overflow-y:auto; padding-right:2px;">
+      ${rows}
+    </div>
+  `;
+}
+
+// ── On-Page Floating ShopShield Widget (Authenticity + Price + Traps) ──────
+function injectFloatingWidget(flagged = [], priceInfo = null, preserveOpen = false) {
   removeLegacyWidgets();
   const existing = document.getElementById("shopshield-floating-widget");
+  const wasOpen = preserveOpen && existing?.querySelector("#ss-widget-card")?.style.display === "flex";
   if (existing) existing.remove();
 
   const flaggedCount = flagged.length;
@@ -683,36 +846,31 @@ function injectFloatingWidget(flagged = [], priceInfo = null) {
     bottom: 22px;
     right: 22px;
     z-index: 2147483640;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
   `;
 
-  const badgeBg = flaggedCount > 0 ? "#ef4444" : "#10b981";
+  const badgeBg = flaggedCount > 0 ? "#b42318" : "#115e59";
   const badgeText = flaggedCount > 0 ? `${flaggedCount} Trap${flaggedCount === 1 ? "" : "s"}` : "Clean";
-  const badgeColor = flaggedCount > 0 ? "#ffffff" : "#052e16";
 
   const priceBlock = summary
     ? `
-      <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:6px;">
-        <div style="font-size:11px; color:#e2e8f0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:10px; padding:9px 11px; display:flex; flex-direction:column; gap:5px;">
+        <div style="font-size:11px; color:#f5f5f4; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
           ${escapeHtml(summary.title)}
         </div>
         <div style="display:flex; justify-content:space-between; align-items:flex-end;">
           <div>
-            <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">Live Price</div>
-            <div style="font-size:17px; font-weight:900; color:#34d399;">₹${Number(summary.current).toLocaleString("en-IN")}</div>
+            <div style="font-size:9px; color:#a8a29e; font-weight:600; text-transform:uppercase;">Live Price</div>
+            <div style="font-size:16px; font-weight:700; color:#5eead4;">₹${Number(summary.current).toLocaleString("en-IN")}</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:9px; color:#94a3b8; font-weight:700; text-transform:uppercase;">Observed Low</div>
-            <div style="font-size:12px; font-weight:800; color:#38bdf8;">₹${Number(summary.low).toLocaleString("en-IN")} · ${summary.observations}pt</div>
+            <div style="font-size:9px; color:#a8a29e; font-weight:600; text-transform:uppercase;">Observed Low</div>
+            <div style="font-size:11.5px; font-weight:600; color:#e7e5e0;">₹${Number(summary.low).toLocaleString("en-IN")} · ${summary.observations}pt</div>
           </div>
         </div>
       </div>
     `
-    : `
-      <div style="background:rgba(255,255,255,0.05); border-radius:10px; padding:10px; font-size:11px; color:#94a3b8;">
-        Open any product page to log its live price &amp; build real price history.
-      </div>
-    `;
+    : "";
 
   const compareUrl = summary
     ? `${API_BASE}/compare?q=${encodeURIComponent(summary.title.slice(0, 80))}`
@@ -720,63 +878,67 @@ function injectFloatingWidget(flagged = [], priceInfo = null) {
 
   widget.innerHTML = `
     <div id="ss-widget-pill" style="
-      background: linear-gradient(135deg, #0f172a, #1e1b4b);
-      border: 1px solid ${flaggedCount > 0 ? "rgba(239,68,68,0.55)" : "rgba(16,185,129,0.55)"};
-      color: #ffffff;
+      background: #141413;
+      border: 1px solid ${flaggedCount > 0 ? "rgba(239,68,68,0.55)" : "rgba(45,212,191,0.45)"};
+      color: #fafaf8;
       padding: 8px 14px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       user-select: none;
     ">
-      <span style="background:#4f46e5; color:#fff; width:20px; height:20px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px;">🛡️</span>
+      <span style="width:18px; height:18px; border-radius:5px; background:#115e59; color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800;">✓</span>
       <span>ShopShield</span>
-      <span style="background:${badgeBg}; color:${badgeColor}; font-size:10px; padding:2px 7px; border-radius:999px; font-weight:800;">${badgeText}</span>
+      <span style="background:${badgeBg}; color:#fafaf8; font-size:10px; padding:2px 8px; border-radius:999px; font-weight:700;">${badgeText}</span>
     </div>
 
     <div id="ss-widget-card" style="
-      display: none;
+      display: ${wasOpen ? "flex" : "none"};
       position: absolute;
       bottom: 48px;
       right: 0;
-      width: 310px;
-      background: #0f172a;
-      border: 1px solid rgba(99,102,241,0.35);
+      width: 340px;
+      max-height: 520px;
+      background: #141413;
+      border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
-      padding: 15px;
-      color: #e2e8f0;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+      padding: 14px;
+      color: #fafaf8;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.55);
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     ">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:9px;">
-        <div style="font-weight:800; font-size:13px; color:#ffffff;">🛡️ ShopShield AI · ${siteName}</div>
-        <button id="ss-close-btn" style="background:none; border:none; color:#94a3b8; font-size:15px; cursor:pointer;">✕</button>
+        <div style="font-weight:700; font-size:13px; color:#fafaf8; display:flex; align-items:center; gap:7px;">
+          <span style="width:20px; height:20px; border-radius:6px; background:#115e59; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px;">✓</span>
+          <span>ShopShield · ${siteName}</span>
+        </div>
+        <button id="ss-close-btn" type="button" style="background:none; border:none; color:#a8a29e; font-size:15px; cursor:pointer; padding:2px 4px;">✕</button>
       </div>
+
+      <div id="ss-auth-slot">${buildAuthBlockHtml()}</div>
 
       ${priceBlock}
 
-      <div style="font-size:11px; line-height:1.45; color:#cbd5e1; background:rgba(79,70,229,0.14); border-left:3px solid #6366f1; padding:8px 10px; border-radius:6px;">
-        ${
-          flaggedCount > 0
-            ? `⚠️ Detected <strong>${flaggedCount}</strong> deceptive UI pattern(s) on this page. Hover highlighted elements for details.`
-            : "🛡️ No manipulative countdowns, hidden fee warnings, or confirmshaming cues detected on this page."
-        }
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        ${buildTrapsListHtml(flagged)}
       </div>
 
-      <div style="font-size:10px; color:#94a3b8; text-align:center;">
-        Click the ShopShield toolbar icon for the live chart &amp; breakdown.
+      <div style="display:flex; gap:8px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08);">
+        <button id="ss-rescan-btn" type="button" style="
+          background:rgba(255,255,255,0.08); color:#fafaf8; border:1px solid rgba(255,255,255,0.1);
+          padding:8px 11px; border-radius:9px; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap;
+        ">↻ Rescan</button>
+        <a href="${compareUrl}" target="_blank" rel="noopener noreferrer" style="
+          flex:1; display:block; text-align:center; background:#fafaf8; color:#141413; text-decoration:none;
+          padding:8px 10px; border-radius:9px; font-size:11px; font-weight:700;
+        ">${summary ? "Compare This Item →" : "Open Shield Workbench →"}</a>
       </div>
-
-      <a href="${compareUrl}" target="_blank" rel="noopener noreferrer" style="
-        display:block; text-align:center; background:#4f46e5; color:#ffffff; text-decoration:none;
-        padding:8px 10px; border-radius:9px; font-size:11px; font-weight:700;
-      ">${summary ? "Compare This Item →" : "Open Shield Workbench →"}</a>
     </div>
   `;
 
@@ -785,6 +947,7 @@ function injectFloatingWidget(flagged = [], priceInfo = null) {
   const pill = widget.querySelector("#ss-widget-pill");
   const card = widget.querySelector("#ss-widget-card");
   const closeBtn = widget.querySelector("#ss-close-btn");
+  const rescanBtn = widget.querySelector("#ss-rescan-btn");
 
   pill.addEventListener("click", () => {
     card.style.display = card.style.display === "flex" ? "none" : "flex";
@@ -794,7 +957,45 @@ function injectFloatingWidget(flagged = [], priceInfo = null) {
     e.stopPropagation();
     card.style.display = "none";
   });
+
+  rescanBtn.addEventListener("click", () => {
+    rescanBtn.textContent = "Scanning...";
+    clearHighlights();
+    runFullScan(true).catch(() => {
+      rescanBtn.textContent = "↻ Rescan";
+    });
+  });
+
+  // Scroll to & highlight the clicked trap element directly on the page
+  widget.querySelectorAll(".ss-trap-item").forEach((btn) => {
+    btn.addEventListener("mouseenter", () => {
+      btn.style.background = "rgba(255,255,255,0.09)";
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.background = "rgba(255,255,255,0.04)";
+    });
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-trap-idx"));
+      const target = window.__shopshieldFlaggedEls?.[idx];
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.style.transition = "transform 0.2s ease";
+        target.style.transform = "scale(1.03)";
+        setTimeout(() => {
+          target.style.transform = "";
+        }, 650);
+      }
+    });
+  });
 }
+
+// Keep floating widget authenticity block in sync when authenticity.js finishes
+window.addEventListener("shopshield:auth", (evt) => {
+  const slot = document.getElementById("ss-auth-slot");
+  if (slot && evt?.detail) {
+    slot.innerHTML = buildAuthBlockHtml(evt.detail);
+  }
+});
 
 // ── Toggle Highlights ──────────────────────────────────────────────────────
 function toggleHighlights(visible) {
@@ -808,7 +1009,7 @@ function toggleHighlights(visible) {
 }
 
 // ── Combined Scan Pipeline ─────────────────────────────────────────────────
-async function runFullScan() {
+async function runFullScan(preserveOpen = false) {
   const product = extractProductInfo();
   const [flagged, priceInfo] = await Promise.all([
     flagElements(),
@@ -819,7 +1020,7 @@ async function runFullScan() {
     chrome.storage.local.remove(["activeProduct", "activePriceHistory", "activePriceSummary"]);
   }
 
-  injectFloatingWidget(flagged, priceInfo);
+  injectFloatingWidget(flagged, priceInfo, preserveOpen);
   return { flagged, priceInfo };
 }
 

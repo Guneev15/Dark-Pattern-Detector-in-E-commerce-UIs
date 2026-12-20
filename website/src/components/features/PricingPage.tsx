@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
+import { CHROME_STORE_URL } from '../../utils/seo';
 
 interface PricingPageProps {
   onNavigate: (view: string) => void;
@@ -16,7 +17,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ onNavigate }) => {
       period: 'forever',
       highlight: false,
       cta: 'Install extension',
-      ctaAction: () => onNavigate('download'),
+      ctaAction: () => window.open(CHROME_STORE_URL, '_blank', 'noopener,noreferrer'),
       features: [
         'Real-time 8-class dark pattern detection',
         'Live product price tracking & chart',

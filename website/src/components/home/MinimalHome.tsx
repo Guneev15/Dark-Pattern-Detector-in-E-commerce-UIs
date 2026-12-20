@@ -17,6 +17,7 @@ import {
   YAxis,
   Tooltip,
 } from 'recharts';
+import { CHROME_STORE_URL } from '../../utils/seo';
 
 interface MinimalHomeProps {
   onSearch: (query: string) => void;
@@ -288,16 +289,17 @@ export const MinimalHome: React.FC<MinimalHomeProps> = ({ onSearch, onNavigate }
               transition={{ duration: 0.6, delay: 0.24, ease: EASE }}
               className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3"
             >
-              <motion.button
+              <motion.a
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                type="button"
-                onClick={() => onNavigate('download')}
+                href={CHROME_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="h-12 px-6 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Add to Chrome — Free</span>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              </motion.a>
 
               <motion.button
                 whileHover={{ y: -1 }}
@@ -856,16 +858,17 @@ export const MinimalHome: React.FC<MinimalHomeProps> = ({ onSearch, onNavigate }
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <motion.button
+              <motion.a
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                type="button"
-                onClick={() => onNavigate('download')}
+                href={CHROME_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="h-12 px-6 rounded-xl bg-[#FAFAF8] hover:bg-white text-[#141413] text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Get Chrome Extension</span>
                 <ArrowRight className="w-4 h-4" />
-              </motion.button>
+              </motion.a>
               <motion.button
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}

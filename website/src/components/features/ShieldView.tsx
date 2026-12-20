@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Check,
 } from 'lucide-react';
+import { CHROME_STORE_URL } from '../../utils/seo';
 import { MOCK_DARK_PATTERN_EXAMPLES } from '../../data/mockData';
 import { DarkPatternDetection } from '../../types';
 
@@ -307,17 +308,16 @@ export const ShieldView: React.FC<{ onInstallExtension?: () => void }> = ({ onIn
             <p className="text-[13px] leading-relaxed text-[#57534E] mt-3">
               {activeDetection.explanation}
             </p>
-            {onInstallExtension && (
-              <button
-                type="button"
-                onClick={onInstallExtension}
-                className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#115E59] hover:text-[#0F4C47] cursor-pointer"
-              >
-                <Check className="w-3.5 h-3.5" />
-                <span>Protect automatically with Chrome extension</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
+            <a
+              href={CHROME_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#115E59] hover:text-[#0F4C47] cursor-pointer"
+            >
+              <Check className="w-3.5 h-3.5" />
+              <span>Add ShopShield from Chrome Web Store</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         )}
       </div>

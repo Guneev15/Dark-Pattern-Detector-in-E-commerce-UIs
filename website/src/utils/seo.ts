@@ -1,4 +1,6 @@
 export const SITE_URL = 'https://shopshield.tguneev.workers.dev';
+export const CHROME_STORE_URL =
+  'https://chromewebstore.google.com/detail/fjmekpmdaopfjnpklgdafdkcilopailh';
 
 export interface RouteSeo {
   path: string;

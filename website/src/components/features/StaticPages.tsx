@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Download, Check, AlertCircle, ArrowRight } from 'lucide-react';
+import { Check, AlertCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import { CHROME_STORE_URL } from '../../utils/seo';
 
 interface StaticPageProps {
   onNavigate?: (view: string) => void;
@@ -59,14 +60,15 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
 
       {onNavigate && (
         <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => onNavigate('download')}
+          <a
+            href={CHROME_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="h-11 px-5 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[13px] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
           >
             <span>Get Extension</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => onNavigate('privacy')}
@@ -85,23 +87,24 @@ export const DownloadPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20 space-y-14">
       <div className="space-y-4">
         <div className="font-mono text-[11px] uppercase tracking-wider text-[#115E59]">
-          Chrome Extension · v3.2.0
+          Chrome Web Store · Manifest V3
         </div>
         <h1 className="text-[34px] sm:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-[#141413]">
-          Install ShopShield for Chrome, Edge and Brave.
+          Add ShopShield to Chrome, Edge and Brave.
         </h1>
         <p className="text-[16px] text-[#57534E] leading-relaxed max-w-2xl">
-          Lightweight Manifest V3 extension that flags deceptive UI copy and tracks real product prices directly in your browser.
+          Install directly from the official Chrome Web Store in one click. Flags deceptive UI patterns, verifies store authenticity against phishing clones and tracks real product prices.
         </p>
 
         <div className="pt-4 flex flex-wrap gap-3">
           <a
-            href="/downloads/shopshield-extension-v3.0.0.zip"
-            download
+            href={CHROME_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="h-12 px-6 rounded-xl bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[14px] font-medium inline-flex items-center gap-2 transition-colors"
           >
-            <Download className="w-4 h-4" />
-            <span>Download ZIP (v3.2.0)</span>
+            <span>Add from Chrome Web Store</span>
+            <ExternalLink className="w-4 h-4" />
           </a>
           {onNavigate && (
             <button
@@ -113,28 +116,31 @@ export const DownloadPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
             </button>
           )}
         </div>
+        <p className="text-[12px] text-[#78716C] pt-1">
+          Free forever with no account required. Compatible with all Chromium browsers.
+        </p>
       </div>
 
       <div className="border-t border-[#E7E5E0] pt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="space-y-2.5">
           <div className="font-mono text-[12px] text-[#115E59]">01</div>
-          <h3 className="text-[16px] font-semibold text-[#141413]">Download and extract</h3>
+          <h3 className="text-[16px] font-semibold text-[#141413]">Open Chrome Web Store</h3>
           <p className="text-[13px] text-[#57534E] leading-relaxed">
-            Save the ZIP package above and unzip it to a folder on your computer.
+            Click Add from Chrome Web Store above and hit Add to Chrome.
           </p>
         </div>
         <div className="space-y-2.5">
           <div className="font-mono text-[12px] text-[#115E59]">02</div>
-          <h3 className="text-[16px] font-semibold text-[#141413]">Load in browser</h3>
+          <h3 className="text-[16px] font-semibold text-[#141413]">Pin the icon</h3>
           <p className="text-[13px] text-[#57534E] leading-relaxed">
-            Open <code className="font-mono text-[12px] bg-[#F4F3EF] px-1.5 py-0.5 rounded">chrome://extensions</code>, enable Developer mode, click Load unpacked and pick the extracted folder.
+            Pin ShopShield to your toolbar for instant access to authenticity status and price history.
           </p>
         </div>
         <div className="space-y-2.5">
           <div className="font-mono text-[12px] text-[#115E59]">03</div>
           <h3 className="text-[16px] font-semibold text-[#141413]">Browse normally</h3>
           <p className="text-[13px] text-[#57534E] leading-relaxed">
-            Open any supported shopping page. ShopShield scans UI text automatically and logs live price snapshots.
+            Open any shopping page. The floating ShopShield card displays website authenticity and every detected trap right on the page.
           </p>
         </div>
       </div>

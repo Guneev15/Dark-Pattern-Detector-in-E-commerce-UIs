@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, Bookmark } from 'lucide-react';
+import { CHROME_STORE_URL } from '../../utils/seo';
 
 interface HeaderProps {
   currentView: string;
@@ -98,13 +99,14 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => navTo('download')}
-            className="h-9 px-4 rounded-lg bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+          <a
+            href={CHROME_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-9 px-4 rounded-lg bg-[#141413] hover:bg-[#292524] text-[#FAFAF8] text-[13px] font-medium inline-flex items-center transition-colors cursor-pointer whitespace-nowrap"
           >
             Get Extension
-          </button>
+          </a>
 
           <button
             type="button"

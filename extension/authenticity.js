@@ -370,6 +370,13 @@
       injectPhishingBanner(result);
     }
 
+    window.__shopshieldAuthResult = result;
+    try {
+      window.dispatchEvent(new CustomEvent("shopshield:auth", { detail: result }));
+    } catch {
+      // ignore event dispatch errors
+    }
+
     try {
       chrome.runtime.sendMessage({
         action: "siteAuthenticityResult",
